@@ -6,12 +6,14 @@ export default function NewListingPage() {
     <div className="max-w-xl space-y-6">
       <Link
         href="/admin"
-        className="inline-block rounded-md px-2 py-1 text-sm text-slate-600 hover:text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
+        className="inline-block rounded-md px-2 py-1 text-sm text-ink-muted hover:text-ink focus:outline-none focus:ring-2 focus:ring-ink"
       >
         ← Kembali
       </Link>
-      <h1 className="text-2xl font-semibold text-slate-900 sm:text-3xl">Tambah Listing</h1>
-      <div className="rounded-lg border border-slate-200 bg-white p-6 shadow-sm">
+      <h1 className="font-display text-3xl font-extrabold tracking-tight text-ink">
+        Tambah Listing
+      </h1>
+      <div className="rounded-md bg-white p-6">
         <ListingForm />
       </div>
     </div>

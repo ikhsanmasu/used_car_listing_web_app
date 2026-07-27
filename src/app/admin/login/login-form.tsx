@@ -13,7 +13,7 @@ export function LoginForm() {
   return (
     <form action={formAction} className="space-y-4">
       {state.error ? (
-        <p role="alert" className="rounded-md border border-red-300 bg-red-50 p-4 text-sm text-red-800">
+        <p role="alert" className="rounded-md bg-sold-bg p-4 text-sm text-sold-ink">
           {state.error}
         </p>
       ) : null}

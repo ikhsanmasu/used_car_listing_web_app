@@ -24,14 +24,14 @@ export function ConfirmDialog({
         {triggerLabel}
       </Button>
       {open ? (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-ink/50 p-4">
           <div
             role="alertdialog"
             aria-label={title}
-            className="w-full max-w-sm space-y-4 rounded-lg bg-white p-6 shadow-sm"
+            className="w-full max-w-sm space-y-4 rounded-md bg-white p-6 shadow-[0_8px_24px_rgba(16,19,18,0.10)]"
           >
-            <h2 className="text-xl font-semibold text-slate-900">{title}</h2>
-            <p className="text-sm text-slate-600 sm:text-base">{body}</p>
+            <h2 className="font-display text-xl font-bold tracking-tight text-ink">{title}</h2>
+            <p className="text-sm text-ink-muted sm:text-base">{body}</p>
             <div className="flex justify-end gap-4">
               <Button type="button" variant="secondary" onClick={() => setOpen(false)}>
                 Batal

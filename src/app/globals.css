@@ -1,1 +1,18 @@
 @import "tailwindcss";
+
+@theme {
+  --font-display: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-instrument), ui-sans-serif, system-ui, sans-serif;
+  --font-data: var(--font-plex-mono), ui-monospace, monospace;
+
+  --color-ink: #101312;
+  --color-ink-muted: #4f5551;
+  --color-hairline: #dde0dc;
+  --color-paper: #f2f3f0;
+  --color-neutral: #edefec;
+  --color-signal: #f5b700;
+  --color-published-bg: #e4f0e7;
+  --color-published-ink: #1b6b3a;
+  --color-sold-bg: #f3e3e0;
+  --color-sold-ink: #8a2b1f;
+}

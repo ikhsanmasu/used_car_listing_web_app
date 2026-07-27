@@ -1,7 +1,9 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getPublicListing } from "@/lib/listings";
-import { formatIdr, formatKm } from "@/lib/format";
+import { formatKm } from "@/lib/format";
+import { PriceTag } from "@/components/PriceTag";
+import { SpecTable } from "@/components/SpecTable";
 import { StatusBadge } from "@/components/StatusBadge";
 
 export const dynamic = "force-dynamic";
@@ -15,58 +17,56 @@ export default async function ListingDetailPage({
   const listing = await getPublicListing(id);
   if (!listing) notFound();
 
-  const specs = [
-    { label: "Merek", value: listing.make },
-    { label: "Model", value: listing.model },
-    { label: "Tahun", value: String(listing.year) },
-    { label: "Kilometer", value: formatKm(listing.mileageKm) },
-  ];
-
   return (
     <div className="mx-auto max-w-3xl space-y-6">
       <Link
         href="/"
-        className="inline-block rounded-md px-2 py-1 text-sm text-slate-600 hover:text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
+        className="inline-block rounded-md px-2 py-1 text-sm text-ink-muted hover:text-ink focus:outline-none focus:ring-2 focus:ring-ink"
       >
         ← Kembali ke daftar
       </Link>
-      <article className="overflow-hidden rounded-lg border border-slate-200 bg-white shadow-sm">
+      <article className="overflow-hidden rounded-md bg-white">
         {listing.imageUrl ? (
           <img
             src={listing.imageUrl}
             alt={`${listing.make} ${listing.model} ${listing.year}`}
-            className="aspect-video w-full object-cover"
+            className="aspect-[4/3] w-full object-cover"
           />
         ) : (
-          <div className="flex aspect-video w-full flex-col items-center justify-center gap-2 bg-slate-100">
-            <span className="text-4xl" aria-hidden="true">
-              🚗
-            </span>
-            <span className="text-xs text-slate-400">Foto belum tersedia</span>
+          <div className="flex aspect-[4/3] w-full items-center justify-center bg-neutral">
+            <span className="text-sm text-ink-muted">Foto belum diunggah</span>
           </div>
         )}
-        <div className="space-y-4 p-6">
+        <PriceTag priceIdr={listing.priceIdr} size="detail" />
+        <div className="space-y-6 p-6">
           <div className="flex items-start justify-between gap-4">
-            <h1 className="text-2xl font-semibold text-slate-900 sm:text-3xl">
+            <h1 className="font-display text-3xl font-extrabold tracking-tight text-ink">
               {listing.make} {listing.model} ({listing.year})
             </h1>
             {listing.status === "SOLD" ? <StatusBadge status={listing.status} /> : null}
           </div>
-          <p className="text-2xl font-semibold text-slate-900">{formatIdr(listing.priceIdr)}</p>
-          <dl className="grid grid-cols-2 gap-4">
-            {specs.map((spec) => (
-              <div key={spec.label}>
-                <dt className="text-xs text-slate-500">{spec.label}</dt>
-                <dd className="text-sm text-slate-700 sm:text-base">{spec.value}</dd>
-              </div>
-            ))}
-          </dl>
-          <div className="space-y-2">
-            <h2 className="text-xl font-semibold text-slate-900">Deskripsi</h2>
-            <p className="whitespace-pre-line text-sm text-slate-700 sm:text-base">
-              {listing.description}
-            </p>
-          </div>
+          <section>
+            <h2 className="mb-2 font-display text-xl font-bold tracking-tight text-ink">
+              Spesifikasi
+            </h2>
+            <SpecTable
+              rows={[
+                { label: "Merek", value: listing.make },
+                { label: "Model", value: listing.model },
+                { label: "Tahun", value: String(listing.year) },
+                { label: "Kilometer", value: formatKm(listing.mileageKm) },
+                { label: "Transmisi", value: listing.transmission },
+                { label: "Bahan bakar", value: listing.fuelType },
+                { label: "Lokasi", value: listing.location },
+              ]}
+            />
+          </section>
+          <section>
+            <h2 className="mb-2 font-display text-xl font-bold tracking-tight text-ink">
+              Deskripsi
+            </h2>
+            <p className="whitespace-pre-line text-base text-ink">{listing.description}</p>
+          </section>
         </div>
       </article>
     </div>

@@ -68,11 +68,11 @@ try {
     await new Promise((resolve) => setTimeout(resolve, 1000));
   }
 
-  await expect("/", { includes: ["Mobil bekas pilihan", "Terapkan"] });
+  await expect("/", { includes: ["Daftar mobil bekas", "Terapkan"] });
   await expect("/?search=toyota+avanza", { includes: ["Avanza 1.3 G MT"], excludes: ["Brio RS"] });
   await expect("/?page=99", { includes: ["Avanza 1.3 G MT"] });
   await expect(`/listings/${published.id}`, { includes: [published.model, "Deskripsi"] });
-  await expect(`/listings/${sold.id}`, { includes: ["Terjual"] });
+  await expect(`/listings/${sold.id}`, { includes: ["TERJUAL"] });
   await expect(`/listings/${draft.id}`, { status: 404, includes: ["Listing tidak ditemukan"] });
   await expect("/listings/id-ngarang", { status: 404 });
 
@@ -177,7 +177,8 @@ try {
     const newPage = await authedGet("/admin/listings/new");
     const anonCreate = await postForm("/admin/listings/new", newPage, {
       make: "SmokeTest", model: "Anon", year: "2020", mileageKm: "10000",
-      priceIdr: "120000000", description: "should not persist",
+      priceIdr: "120000000", transmission: "Manual", fuelType: "Bensin",
+      location: "Jakarta", description: "should not persist",
     });
     const anonBody = await anonCreate.text();
     if (!anonBody.includes("Sesi berakhir")) {
@@ -196,7 +197,8 @@ try {
     // valid create → 303, lands as DRAFT in the table
     const goodCreate = await postForm("/admin/listings/new", newPage, {
       make: "SmokeTest", model: "Check", year: "2020", mileageKm: "10000",
-      priceIdr: "120000000", description: "temporary row created by smoke.mjs",
+      priceIdr: "120000000", transmission: "Automatic", fuelType: "Diesel",
+      location: "Yogyakarta", description: "temporary row created by smoke.mjs",
     }, cookieHeader);
     if (goodCreate.status !== 303) failures.push(`valid create: status ${goodCreate.status}, expected 303`);
     const tableAfterCreate = await authedGet("/admin");
@@ -213,7 +215,8 @@ try {
       }
       const edited = await postForm(`/admin/listings/${created.id}/edit`, editPage, {
         make: "SmokeTest", model: "Check", year: "2020", mileageKm: "10000",
-        priceIdr: "123000000", description: "temporary row created by smoke.mjs",
+        priceIdr: "123000000", transmission: "Automatic", fuelType: "Diesel",
+        location: "Yogyakarta", description: "temporary row created by smoke.mjs",
       }, cookieHeader);
       if (edited.status !== 303) failures.push(`edit: status ${edited.status}, expected 303`);
       const tableAfterEdit = await authedGet("/admin");
@@ -222,9 +225,9 @@ try {
 
     // transition roundtrip on the DRAFT seed: DRAFT -> PUBLISHED -> DRAFT
     const table1 = await authedGet("/admin");
-    const publishForm = formAfter(table1, draft.model, "Tayangkan");
+    const publishForm = formAfter(table1, draft.model, "Terbitkan");
     if (!publishForm) {
-      failures.push("transition: no 'Tayangkan' form on the DRAFT row");
+      failures.push("transition: no 'Terbitkan' form on the DRAFT row");
     } else {
       const pub = await postForm("/admin", publishForm, {}, cookieHeader);
       if (pub.status !== 303) failures.push(`publish: status ${pub.status}, expected 303`);
@@ -233,9 +236,9 @@ try {
         failures.push("publish: listing did not appear on public site");
       }
       const table2 = await authedGet("/admin");
-      const unpublishForm = formAfter(table2, draft.model, "Tarik ke Draft");
+      const unpublishForm = formAfter(table2, draft.model, "Tarik ke draft");
       if (!unpublishForm) {
-        failures.push("transition: no 'Tarik ke Draft' form after publish");
+        failures.push("transition: no 'Tarik ke draft' form after publish");
       } else {
         const unpub = await postForm("/admin", unpublishForm, {}, cookieHeader);
         if (unpub.status !== 303) failures.push(`unpublish: status ${unpub.status}, expected 303`);
@@ -248,7 +251,7 @@ try {
 
     // SOLD row must offer no transition forms
     const table3 = await authedGet("/admin");
-    if (formAfter(table3, sold.model, "Tandai Terjual") || formAfter(table3, sold.model, "Tarik ke Draft")) {
+    if (formAfter(table3, sold.model, "Tandai terjual") || formAfter(table3, sold.model, "Tarik ke draft")) {
       failures.push("SOLD row unexpectedly offers a transition");
     }
 

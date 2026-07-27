@@ -1,8 +1,8 @@
 import { getPublicListings, getPublicMakes } from "@/lib/listings";
 import { listingQuerySchema, type ListingQuery } from "@/schemas/listing-query";
-import { ListingCard } from "@/components/ListingCard";
-import { EmptyState } from "@/components/EmptyState";
-import { FilterBar } from "@/components/FilterBar";
+import { CarCard } from "@/components/CarCard";
+import { StateBlock } from "@/components/StateBlock";
+import { FilterControl } from "@/components/FilterControl";
 import { Pagination } from "@/components/Pagination";
 
 export const dynamic = "force-dynamic";
@@ -57,34 +57,37 @@ export default async function HomePage({
   return (
     <>
       <div className="space-y-2">
-        <h1 className="text-2xl font-semibold text-slate-900 sm:text-3xl">Mobil bekas pilihan</h1>
-        <p className="text-xs text-slate-500">
+        <h1 className="font-display text-3xl font-extrabold tracking-tight text-ink">
+          Daftar mobil bekas
+        </h1>
+        <p className="text-xs text-ink-muted">
           Menampilkan {items.length} dari {total} mobil
         </p>
       </div>
-      <FilterBar makes={makes} current={query} />
-      {items.length === 0 ? (
-        hasActiveFilters(query) ? (
-          <EmptyState
-            title="Tidak ada mobil yang cocok dengan filter kamu."
-            body="Coba longgarkan filter atau reset pencarian."
-            actionHref="/"
-            actionLabel="Reset pencarian"
-          />
-        ) : (
-          <EmptyState
-            title="Belum ada mobil yang dijual saat ini."
-            body="Silakan kembali lagi nanti — stok diperbarui setiap hari."
-          />
-        )
-      ) : (
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
-          {items.map((listing) => (
-            <ListingCard key={listing.id} listing={listing} />
-          ))}
+      <div className="md:grid md:grid-cols-[16rem_1fr] md:gap-6">
+        <FilterControl makes={makes} current={query} />
+        <div className="mt-6 space-y-6 md:mt-0">
+          {items.length === 0 ? (
+            hasActiveFilters(query) ? (
+              <StateBlock
+                title="Belum ada mobil yang cocok."
+                body="Coba longgarkan rentang harga atau tahun."
+                actionHref="/"
+                actionLabel="Hapus semua filter"
+              />
+            ) : (
+              <StateBlock title="Belum ada mobil yang dijual saat ini." />
+            )
+          ) : (
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {items.map((listing) => (
+                <CarCard key={listing.id} listing={listing} />
+              ))}
+            </div>
+          )}
+          <Pagination page={page} totalPages={totalPages} buildHref={buildPageHref(query)} />
         </div>
-      )}
-      <Pagination page={page} totalPages={totalPages} buildHref={buildPageHref(query)} />
+      </div>
     </>
   );
 }

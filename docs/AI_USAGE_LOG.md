@@ -20,6 +20,38 @@ This log is the raw material for the graded write-up, which explicitly asks: *wh
 
 ## Entries
 
+### 2R.3 — smoke re-verification + a real tooling find
+- Tool: Claude Code (Kimi K3)
+- Asked: update smoke markers to v2 copy, full gate.
+- Accepted as-is: markers as the executable contract — every copy change (H1, badge case, transition labels) had to be reflected or the run fails.
+- Changed: nothing in app code.
+- Rejected: **`next build --turbopack`** (CNA template default) — after the redesign, the Turbopack production build 500'd every server-action POST with "module factory is not available" (found via smoke, root-caused from server stderr). Build script switched to webpack (`next build`); smoke green. Turbopack stays for dev only. Exactly the class of bug a gate exists to catch.
+- Notes: also surfaced a Windows gotcha — TaskStop killed the npm wrapper but orphaned the node child holding port 3000; old server served 500s with a stale Prisma client until killed by PID.
+
+### 2R.2 — re-skin to DESIGN v2
+- Tool: Claude Code (Kimi K3)
+- Asked: implement the new contract — fonts, palette, PriceTag signature, CarCard order, FilterControl, StateBlock, badges.
+- Accepted as-is: food-delivery test applied to components; banned-class scan (`slate-|blue-600|rounded-lg|shadow-sm`) comes back empty; SVG placeholders de-gradiented (banned, hard fail).
+- Changed: contract's `<link>` fonts + arbitrary hex → `next/font/google` + Tailwind v4 `@theme` tokens (same visual, offline-proof, and the palette is now *enforceable* — `text-slate-400` simply doesn't exist as a token); bottom sheet → native `<details>` disclosure (zero-JS constraint wins over pattern fidelity).
+- Rejected: greyed-out trust chips/seller line/photo count — schema has no such data and the contract itself forbids rendering them; emoji car placeholder (banned) → neutral block with "Foto belum diunggah".
+- Notes: —
+
+### 2R.1 — data enrichment (transmission, fuelType, location)
+- Tool: Claude Code (Kimi K3)
+- Asked: add the three fields so the card meta row `98.500 km · Automatic · Bensin · Jakarta Selatan` is real, per the contract's no-fabrication rule.
+- Accepted as-is: migration with bridge defaults + re-seed; Zod enums (Manual/Automatic, Bensin/Diesel/Hybrid/Listrik); admin form selects.
+- Changed: nothing.
+- Rejected: adding trust-chip fields (pajak expiry, service record, tangan ke-1) — genuinely useful but v3 scope; noted for "with more time".
+- Notes: 27 tests green (new enum/blank-location cases).
+
+### 2R.0 — DESIGN.md v2 ("Lembar inspeksi")
+- Tool: Claude Code (Kimi K3) acting as ui-designer
+- Asked: apply the updated ui-designer agent contract via its two-pass process.
+- Accepted as-is: locked direction (amber "harga kaca depan" price bar, inspection-sheet density) — treated as non-negotiable per §0.
+- Changed: resolved the contract's internal conflict (§0 amber bar on every card vs §5 "one amber per viewport") in favor of the locked section, and wrote the resolution INTO the contract: amber only in PriceTag + primary button. All adaptations recorded in the DESIGN.md changelog.
+- Rejected: extending the palette to fit the old UI (the old UI had to move, not the contract).
+- Notes: Pass-1 self-review caught the slate/blue leftovers and the emoji placeholder before implementation.
+
 ### 5.3 — final sweep
 - Tool: Claude Code (Kimi K3)
 - Asked: fresh-clone test, TODO sweep, demo prep.

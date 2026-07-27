@@ -23,6 +23,9 @@ model Listing {
   priceIdr    Int               // 155000000 (integer, no decimals)
   description String            // freeform seller notes
   imageUrl    String?           // optional; placeholder if null
+  transmission String  @default("Manual")   // "Manual" | "Automatic"
+  fuelType    String   @default("Bensin")   // "Bensin" | "Diesel" | "Hybrid" | "Listrik"
+  location    String   @default("")         // "Jakarta Selatan"
   status      ListingStatus @default(DRAFT)
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
@@ -39,6 +42,9 @@ Invariants — enforced by one Zod schema (`listingFormSchema`) at **every** wri
 - `priceIdr`: int, 1.000.000 .. 2.000.000.000. NOTE: Prisma `Int` is 32-bit signed (max 2.147.483.647) — this cap keeps us safely below it. Deliberate decision, documented in README.
 - `description`: trimmed, 1–2000 chars.
 - `imageUrl`: optional; if present must be an http(s) URL or a root-relative path (`/…`, for local assets under `public/`), ≤500 chars. Rendered with a plain `<img>` (avoids `next/image` remotePatterns config); when null, render a placeholder block.
+- `transmission`: enum `Manual | Automatic` (added 2026-07-27 for the design contract's card meta row).
+- `fuelType`: enum `Bensin | Diesel | Hybrid | Listrik`.
+- `location`: city/area free text, trimmed, 1–50 chars.
 
 ## 3. Lifecycle rules
 

@@ -21,6 +21,9 @@ export const listingFormSchema = z.object({
     .min(1_000_000, "Harga minimal Rp 1.000.000")
     .max(2_000_000_000, "Harga maksimal Rp 2.000.000.000"),
   description: z.string().trim().min(1, "Deskripsi wajib diisi").max(2000, "Deskripsi maksimal 2000 karakter"),
+  transmission: z.enum(["Manual", "Automatic"], { message: "Pilih jenis transmisi" }),
+  fuelType: z.enum(["Bensin", "Diesel", "Hybrid", "Listrik"], { message: "Pilih jenis bahan bakar" }),
+  location: z.string().trim().min(1, "Lokasi wajib diisi").max(50, "Lokasi maksimal 50 karakter"),
   imageUrl: z.preprocess(
     (value) => (typeof value === "string" && value.trim() !== "" ? value.trim() : undefined),
     z

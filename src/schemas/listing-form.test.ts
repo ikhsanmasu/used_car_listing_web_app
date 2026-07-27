@@ -9,6 +9,9 @@ const valid = {
   priceIdr: "155000000",
   description: "Kondisi istimewa, servis rutin.",
   imageUrl: "",
+  transmission: "Manual",
+  fuelType: "Bensin",
+  location: "Jakarta Selatan",
 };
 
 describe("listingFormSchema", () => {
@@ -48,5 +51,11 @@ describe("listingFormSchema", () => {
     expect(listingFormSchema.safeParse({ ...valid, imageUrl: "/images/cars/a.svg" }).success).toBe(true);
     expect(listingFormSchema.safeParse({ ...valid, imageUrl: "ftp://example.com/a.jpg" }).success).toBe(false);
     expect(listingFormSchema.safeParse({ ...valid, imageUrl: "example.com/a.jpg" }).success).toBe(false);
+  });
+
+  it("rejects out-of-enum transmission/fuelType and blank location", () => {
+    expect(listingFormSchema.safeParse({ ...valid, transmission: "Triptonic" }).success).toBe(false);
+    expect(listingFormSchema.safeParse({ ...valid, fuelType: "Avtur" }).success).toBe(false);
+    expect(listingFormSchema.safeParse({ ...valid, location: "   " }).success).toBe(false);
   });
 });

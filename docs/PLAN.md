@@ -71,3 +71,12 @@ Tasks tagged **[HUMAN]** are executed by the human — installs, scaffolding, an
       Verify: follow it verbatim in a fresh clone — it works.
 - [x] 5.2 Write-up: fill `docs/WRITEUP.md` from `docs/AI_USAGE_LOG.md` (honest accepted/changed/rejected — use only real entries).
 - [x] 5.3 Final sweep: fresh-clone test, no leftover TODOs, demo rehearsed per WRITEUP's flow (public → admin → lifecycle → decision deep-dive → process).
+
+## Phase 2R — design system v2 ("Lembar inspeksi")
+
+Triggered by the updated ui-designer contract (`.claude/agents/ui-designer.md`, 2026-07-27). Re-runs the design pipeline against the new locked direction; supersedes DESIGN v1 visuals, not SPEC behavior.
+
+- [x] 2R.0 Rewrite `docs/design/DESIGN.md` per the new contract (two-pass process). Verify: no TODO remains; changelog records every adaptation (next/font, @theme tokens, amber-rule interpretation, absent-data rules).
+- [x] 2R.1 Data enrichment so the contract's meta row carries real data: +`transmission`, +`fuelType`, +`location` (schema, migration, seed, Zod, admin form, tests). Verify: gate green; fields render in card meta row + detail spec table.
+- [x] 2R.2 Re-skin frontend to DESIGN v2: fonts, @theme palette, `PriceTag` signature, `CarCard` info order, `FilterControl` sidebar/disclosure, StateBlock copy, uppercase badges. Verify: banned classes absent (`git grep -E "slate|blue-600|shadow-sm|rounded-lg" src` empty except docs), gate green.
+- [x] 2R.3 Smoke markers updated to v2 copy; full gate + smoke. Verify: all green.

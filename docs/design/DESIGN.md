@@ -1,74 +1,88 @@
-# DESIGN — UI/UX contract
+# DESIGN — UI/UX contract (v2, "Lembar inspeksi")
 
-Filled by the ui-designer at task 2.0; amended only by the ui-designer. Frontend-dev implements this verbatim and reports gaps instead of improvising.
+Owner: ui-designer per `.claude/agents/ui-designer.md`. Frontend-dev implements this verbatim and reports gaps instead of improvising. Instructions in English; user-facing strings in Bahasa Indonesia.
 
 ## 1. Direction
 
-**Terpercaya, tenang, cepat discan.** A used-car marketplace sells trust: clean surfaces, conservative slate/blue palette, one accent, no decoration that doesn't help someone compare cars. Utility over decoration.
+**"Lembar inspeksi"** — a data instrument for verifying a used car before spending Rp 200 juta. Photo, price, then verifiable facts in a fixed order. Density is a feature. Signature: **harga kaca depan** — the price as a heavy display block on a solid signal-amber bar; everything around it stays quiet.
 
-## 2. Tokens (stock Tailwind only)
+## 2. Tokens (Tailwind v4 `@theme` in `globals.css` — no arbitrary hex in components)
 
-- Surfaces: page bg `bg-slate-50`; card `bg-white border border-slate-200`; table header `bg-slate-100`
-- Text: primary `text-slate-900`; secondary `text-slate-600`; muted `text-slate-400`
-- Accent: `bg-blue-600 text-white hover:bg-blue-700`; focus ring everywhere interactive: `focus:outline-none focus:ring-2 focus:ring-blue-500`
-- Status badges (rounded-full border px-2.5 py-0.5 text-xs font-semibold, AA on white):
-  - DRAFT: `bg-slate-100 text-slate-700 border-slate-300`
-  - PUBLISHED: `bg-green-100 text-green-800 border-green-300`
-  - SOLD: `bg-red-100 text-red-800 border-red-300`
-- Radius: cards/buttons `rounded-lg`; inputs/badges `rounded-md`
-- Shadow: cards `shadow-sm`, card hover `hover:shadow-md` — nothing stronger
-- Spacing scale: only Tailwind steps 2, 4, 6, 8 (p-4, gap-4, space-y-6, mt-8)
+Fonts via `next/font/google` (self-hosted, works offline) exposed as CSS vars, mapped in `@theme`:
 
-## 3. Typography
+| Utility | Font | Use |
+|---|---|---|
+| `font-display` | Archivo (500–800) | `font-extrabold tracking-tight`; price blocks, page H1, section H2 ONLY |
+| `font-body` | Instrument Sans (400–600) | default on `<body>`, everything else |
+| `font-data` | IBM Plex Mono (400–600) + `tabular-nums` | numbers in data contexts: km, tahun, table price, spec values |
 
-- h1: `text-2xl sm:text-3xl font-semibold text-slate-900`
-- h2: `text-xl font-semibold text-slate-900`
-- h3 / card title: `text-base font-semibold text-slate-900`
-- Body: `text-sm sm:text-base text-slate-700`
-- Meta (mileage, dates, hints): `text-xs text-slate-500`
-- Price: `text-lg font-semibold text-slate-900`
-- Max 2 weights: 400 + 600.
+Display price (card/detail signature) is Archivo per the display role; tabular numbers (admin table, spec table values) are mono. Mono is never decorative.
 
-## 4. Component inventory
+Palette — the whole palette (`@theme` tokens, no Tailwind default color classes anywhere):
 
-- **ListingCard** `{ listing }` — `<a>` to `/listings/[id]`, block card. Top: 16:9 image (`object-cover w-full aspect-video`) or placeholder (`bg-slate-100` box, centered car emoji 🚗 `text-4xl`, `text-slate-400` label "Foto belum tersedia"). Body `p-4 space-y-2`: title `{make} {model} ({year})`, price (Price style), mileage meta `{formatKm}`.
-- **StatusBadge** `{ status }` — badge tokens above; label: DRAFT→"Draft", PUBLISHED→"Tayang", SOLD→"Terjual".
-- **FilterBar** `{ makes, current }` — server-rendered `<form method="get" action="/">`, `grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4` inside a card `p-4`. Fields (all labeled): search text "Cari (merek/model)", make select "Merek" (first option value="" "Semua merek"), yearMin/yearMax number "Tahun min/maks", priceMin/priceMax number "Harga min/maks (Rp)", mileageMax number "KM maks", sort select "Urutkan" (newest "Terbaru", price-asc "Harga termurah", price-desc "Harga termahal", mileage-asc "KM terendah", year-desc "Tahun terbaru"). No `page` input (submitting always returns to page 1). Footer `flex gap-4`: submit Button primary "Terapkan", reset `<a href="/">` Button secondary "Reset".
-- **Pagination** `{ page, totalPages, buildHref }` — `buildHref` is a function `page => string` built server-side preserving current params. Row `flex items-center justify-between gap-4`: prev link "← Sebelumnya" (disabled-looking `text-slate-400 pointer-events-none` on page 1), center meta "Halaman {page} dari {totalPages}", next "Berikutnya →" (disabled on last). Links styled as secondary Buttons. Rendered only when totalPages > 1.
-- **EmptyState** `{ title, body, actionHref?, actionLabel? }` — centered card `p-8 text-center space-y-4`: title h2, body secondary, optional action link (primary Button).
-- **ListingTable** `{ listings }` (admin) — wrapper `overflow-x-auto`, table `w-full text-sm`; th `text-left p-4 font-semibold text-slate-600 bg-slate-100`; td `p-4 border-t border-slate-200`. Columns: Mobil (make model + year meta), Harga, Status (StatusBadge), Diubah (updatedAt `dd MMM yyyy HH:mm` id-ID), Aksi (`flex gap-2`).
-- **FormField** `{ label, name, error?, children }` — label `block text-sm font-semibold text-slate-700 mb-2` with `htmlFor`; input/select/textarea passed as children with `id={name}`; error `text-xs text-red-600 mt-2` when present. Shared input class: `w-full rounded-md border border-slate-300 px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500`.
-- **Button** `{ variant, ... }` — base `inline-flex items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500 disabled:opacity-50`. Variants: primary (accent), secondary `bg-white border border-slate-300 text-slate-700 hover:bg-slate-50`, danger `bg-red-600 text-white hover:bg-red-700`.
-- **ConfirmDialog** `{ title, body, confirmLabel, action }` (client) — trigger Button opens a fixed overlay (`fixed inset-0 bg-slate-900/50 flex items-center justify-center p-4 z-50`) with a card `p-6 space-y-4 max-w-sm w-full`: title h2, body secondary, footer `flex justify-end gap-4` — secondary "Batal" closes, danger confirm submits `action` (a server action passed via form). Close on Batal only (no backdrop-click close — deliberate, avoids accidental dismiss).
+| Token | Hex | Utility |
+|---|---|---|
+| ink | `#101312` | `text-ink`, `bg-ink`, `ring-ink` |
+| ink-muted | `#4F5551` | `text-ink-muted` |
+| hairline | `#DDE0DC` | `border-hairline`, skeleton fills |
+| paper (app bg) | `#F2F3F0` | `bg-paper` |
+| neutral | `#EDEFEC` | photo placeholder, DRAFT badge bg, table head |
+| signal (amber) | `#F5B700` | `bg-signal` — always `text-ink`, never white text |
+| published-bg/ink | `#E4F0E7` / `#1B6B3A` | badge |
+| sold-bg/ink | `#F3E3E0` / `#8A2B1F` | badge; sold-ink doubles as the danger-action color |
 
-## 5. Page layouts (mobile-first)
+Type scale (5 steps, ×1.25): `text-xs` meta · `text-sm` small body/table · `text-base` body · `text-xl` card price, H3 · `text-3xl` page H1, detail price.
+Spacing: only `1 2 3 4 6 8 12 16 20 24`. Radius: `rounded-md` everywhere; `rounded-full` pill badges only.
+Separation: cards are borderless (`bg-white` on `bg-paper`); `border border-hairline` only when two same-color surfaces touch (table rows, inputs); shadow banned except one floating-layer token `shadow-[0_8px_24px_rgba(16,19,18,0.10)]` (ConfirmDialog only).
 
-- **Shell** (public + admin): `min-h-screen bg-slate-50`; header `bg-white border-b border-slate-200`, inner `max-w-6xl mx-auto px-4 py-4 flex items-center justify-between` — brand `<a href="/">` h3 "MobilBekas.id", right slot: nav link "Admin" (public) or user menu (admin). Main `max-w-6xl mx-auto px-4 py-8 space-y-6`.
-- **`/` grid**: FilterBar, then result meta "Menampilkan {shown} dari {total} mobil", then `grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6`, then Pagination.
-- **`/listings/[id]`**: `max-w-3xl mx-auto space-y-6`. Back link "← Kembali ke daftar". Card: 16:9 image/placeholder, then `p-6 space-y-4`: row title + StatusBadge (SOLD only), price (text-2xl), spec grid `grid grid-cols-2 gap-4` (Tahun, Kilometer, Merek, Model — label meta + value body), "Deskripsi" h2 + body `whitespace-pre-line`.
-- **`/admin` table**: header row (h1 "Kelola Listing" + primary link-button "+ Tambah Listing"), then ListingTable card. Row actions: "Ubah" link (secondary), transition Buttons (secondary, small), "Hapus" (danger, small) via ConfirmDialog.
-- **`/admin/listings/new` + `/edit`**: `max-w-xl space-y-6`: back link, h1, card `p-6` with form `space-y-4`: FormFields (Merek, Model, Tahun, Kilometer, Harga, URL Gambar opsional, Deskripsi textarea rows=5), footer `flex gap-4`: submit primary ("Simpan"), cancel link (secondary "Batal" → /admin).
-- **`/admin/login`**: `max-w-sm mx-auto mt-24` card `p-6 space-y-4`: h1 "Masuk Admin", FormField password "Password", submit primary full-width "Masuk". Error alert `rounded-md bg-red-50 border border-red-300 text-red-800 text-sm p-4` when login fails.
+**Amber rule (contract adaptation):** §0 locks the amber price bar onto every card + detail; a grid therefore shows several amber bars. The §5 "one amber per viewport" ban is applied as: amber exists ONLY in PriceTag bars and the primary button — no third use, ever.
 
-## 6. UX states matrix
+## 3. Components
 
-| Page | Loading | Empty (copy) | Error (copy) |
-|---|---|---|---|
-| `/` | `loading.tsx`: 6 skeleton cards `animate-pulse bg-slate-200 aspect-video` + bar | No PUBLISHED at all: "Belum ada mobil yang dijual saat ini." | `error.tsx`: "Gagal memuat halaman. Coba muat ulang." + retry button |
-| `/` zero-results | — | "Tidak ada mobil yang cocok dengan filter kamu." + "Coba longgarkan filter atau reset pencarian." + Reset action | — |
-| `/listings/[id]` | skeleton block | — | DRAFT/unknown → `not-found.tsx`: "Listing tidak ditemukan atau belum dipublikasikan." + back link |
-| `/admin` | — | "Belum ada listing. Buat listing pertama kamu." + Tambah action | — |
-| `/admin/login` | — | — | "Password salah. Coba lagi." |
-| forms | submit disabled + label "Menyimpan…" | — | field errors inline (red, per FormField); action-level error alert top of form |
+- **AppBar** — white bg, hairline bottom border. Brand `font-display font-bold` "MobilBekas.id". Right: ghost link (public: "Admin"; admin: "Lihat Situs") + (admin) secondary Button "Keluar".
+- **PriceTag** `{ priceIdr, size: "card" | "detail" }` — the signature. `bg-signal text-ink font-display font-extrabold tracking-tight`; card: `text-xl px-3 py-2`; detail: `text-3xl px-4 py-3`. Full-width bar, no radius inside cards (flush with card edges). Value from `formatIdr` (full digits, never "jt").
+- **CarCard** `{ listing }` — `<a>` to detail, `bg-white rounded-md overflow-hidden`, `hover:bg-paper` + ink focus ring. Order (fixed): foto 4:3 `aspect-[4/3] object-cover` (or neutral placeholder `bg-neutral` + `text-ink-muted text-sm` "Foto belum diunggah") → PriceTag bar flush below image → body `p-4 space-y-2`: title `text-base font-semibold` `{make} {model} ({year})` → meta `font-data text-sm text-ink-muted` `{98.500 km} · {Automatic} · {Bensin} · {Jakarta Selatan}`.
+- **StatusBadge** `{ status }` — pill `rounded-full px-2.5 py-0.5 text-xs font-semibold`, labels UPPERCASE: DRAFT `bg-neutral text-ink-muted` "DRAFT"; PUBLISHED `bg-published-bg text-published-ink` "TAYANG"; SOLD `bg-sold-bg text-sold-ink` "TERJUAL".
+- **FilterControl** `{ makes, current }` — server `<form method="get" action="/">`, no client JS. At `md+`: persistent sidebar (`w-64` in a `md:grid-cols-[16rem_1fr] gap-6` page grid), fields stacked `space-y-4`. Below `md`: the same form inside native `<details>` (`<summary>` "Filter & urutkan") — duplicated server-side per breakpoint; bottom sheet rejected (needs JS). Fields: Cari, Merek, Tahun min/maks, Harga min/maks (Rp), KM maks, Urutkan (Terbaru / Harga termurah / Harga termahal / KM terendah / Tahun terbaru). No `page` input. Footer: primary submit "Terapkan" + ghost link "Reset".
+- **StateBlock** `{ title, body, actionHref?, actionLabel? }` — `bg-white rounded-md p-8 text-center space-y-4`: H2, body `text-ink-muted`, optional primary action.
+- **ListingTable** (admin) — `bg-white rounded-md overflow-x-auto`, th `bg-neutral text-ink-muted text-left p-4 text-sm font-semibold`, td `p-4 border-t border-hairline text-sm`, price cell `font-data`, status via StatusBadge, "Diubah" `text-xs text-ink-muted`.
+- **FormField** — label `text-sm font-semibold mb-2`, error `text-xs text-sold-ink mt-2`. Input class: `w-full bg-white rounded-md border border-hairline px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-ink`.
+- **Button** — base `inline-flex items-center justify-center rounded-md px-4 py-2 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-ink disabled:opacity-50`. primary `bg-signal text-ink hover:brightness-95`; secondary `bg-white border border-hairline text-ink hover:bg-paper`; ghost `text-ink-muted hover:text-ink hover:bg-paper`; danger `bg-sold-ink text-white hover:brightness-90`.
+- **Pagination** — secondary-style prev/next + `text-xs text-ink-muted` "Halaman {x} dari {y}"; only when totalPages > 1.
+- **ConfirmDialog** — overlay `bg-ink/50`, card `bg-white rounded-md p-6 space-y-4 max-w-sm` with the one allowed shadow; danger confirm, secondary "Batal".
+- **SpecTable** (detail) — two-col key-value: groups in order Spesifikasi → Deskripsi. Key `text-sm text-ink-muted`, value `font-data text-sm` (text `font-body` for Deskripsi paragraph). Rows separated by hairline.
 
-## 7. Accessibility notes
+Absent-data rule (contract §2): trust chips, seller line, photo count, plat, angsuran, rating, Dokumen/Penjual spec groups — NOT rendered, because the schema has no such data. Never rendered greyed-out, never fabricated.
 
-- Every input has a visible `<label htmlFor>`; errors sit inside the FormField (adjacent to input).
-- Focus order = DOM order; all interactive elements get the blue focus ring; buttons/links min height 40px (`py-2` + text-sm meets it).
-- Badges: color + text label (never color alone); all badge pairs pass AA on white.
-- Cards are single `<a>` elements (large tap target, keyboard-focusable).
-- Table: `<th scope="col">`; ConfirmDialog traps attention via overlay, Escape not required (Batal is the explicit path).
+## 4. Pages
+
+- **Public shell** — AppBar; main `max-w-6xl mx-auto px-4 py-8 space-y-6`. H1 `font-display text-3xl font-extrabold tracking-tight` "Daftar mobil bekas" + meta `text-xs text-ink-muted` "Menampilkan {n} dari {total} mobil".
+- **`/`** — `md:grid md:grid-cols-[16rem_1fr] md:gap-6` with FilterControl; results `grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4`.
+- **`/listings/[id]`** — `max-w-3xl mx-auto space-y-6`; back ghost link "← Kembali ke daftar". Card: 4:3 image/placeholder → PriceTag `detail` → `p-6 space-y-6`: title row H1 + StatusBadge (SOLD only) → SpecTable (Spesifikasi: Merek, Model, Tahun, Kilometer, Transmisi, Bahan bakar, Lokasi; then Deskripsi `whitespace-pre-line font-body`).
+- **`/admin`** — H1 "Kelola Listing" + primary "+ Tambah Listing"; error banner `bg-sold-bg text-sold-ink rounded-md p-4 text-sm` when `?error=`; ListingTable; row actions: "Ubah" (secondary), transitions (secondary), "Hapus" (danger via ConfirmDialog).
+- **`/admin/listings/new|edit`** — `max-w-xl`, ghost back link, H1, `bg-white rounded-md p-6` form `space-y-4`; submit "Simpan", ghost "Batal".
+- **`/admin/login`** — `max-w-sm mx-auto pt-24`: `bg-white rounded-md p-6 space-y-4`, H1 "Masuk Admin", password field, primary submit full width "Masuk".
+
+## 5. States & copy (sentence case; errors state what happened + what to do)
+
+| Where | Copy |
+|---|---|
+| `/` zero-results | "Belum ada mobil yang cocok. Coba longgarkan rentang harga atau tahun." + action "Hapus semua filter" → `/` |
+| `/` no listings | "Belum ada mobil yang dijual saat ini." |
+| `/` error | "Gagal memuat daftar mobil. Periksa koneksi lalu coba lagi." + "Muat ulang" |
+| `/` loading | skeletons matching card geometry (4:3 block + 2 bars), `bg-hairline animate-pulse`, no spinner |
+| detail 404 | "Listing tidak ditemukan atau belum dipublikasikan." + "← Kembali ke daftar" |
+| photo empty | neutral block + "Foto belum diunggah" (no emoji, no stock art) |
+| `/admin` empty | "Belum ada iklan. Pasang iklan pertama kamu, prosesnya sekitar 5 menit." + "Pasang iklan" |
+| `/admin/login` error | "Password salah. Coba lagi." |
+| forms pending | submit disabled, label "Menyimpan…" |
+| transition buttons | "Terbitkan" (→TAYANG), "Tarik ke draft" (→DRAFT), "Tandai terjual" (→TERJUAL) |
+
+## 6. Accessibility
+
+Labels via `htmlFor` on every input; ink focus ring on all interactive elements; badges carry text (never color alone) at AA on their bg pairs; cards are single `<a>`; min target height 40px; `alertdialog` role on ConfirmDialog.
 
 ## Changelog
 
-- 2026-07-27 — initial fill by ui-designer (task 2.0)
+- 2026-07-27 — v2 per new ui-designer contract ("Lembar inspeksi"). Adaptations recorded: fonts via `next/font/google` + `@theme` tokens (contract's `<link>`/arbitrary-hex swapped for offline-proof native mechanisms); amber rule reinterpreted (§0 locked beats §5 — amber only in PriceTag + primary button); absent-data elements omitted rather than greyed; FilterControl keeps the no-JS GET form (sidebar at md+, `<details>` below; bottom sheet rejected); `transmission`/`fuelType`/`location` added to the schema so the meta row is real.
+- 2026-07-27 — v1 initial fill (superseded).

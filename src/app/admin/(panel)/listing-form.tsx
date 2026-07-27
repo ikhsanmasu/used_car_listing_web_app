@@ -17,7 +17,7 @@ export function ListingForm({ listing }: { listing?: Listing }) {
   return (
     <form action={formAction} className="space-y-4">
       {state.error ? (
-        <p role="alert" className="rounded-md border border-red-300 bg-red-50 p-4 text-sm text-red-800">
+        <p role="alert" className="rounded-md bg-sold-bg p-4 text-sm text-sold-ink">
           {state.error}
         </p>
       ) : null}
@@ -76,6 +76,43 @@ export function ListingForm({ listing }: { listing?: Listing }) {
           required
           defaultValue={listing?.priceIdr ?? ""}
           placeholder="155000000"
+          className={inputClasses}
+        />
+      </FormField>
+      <FormField label="Transmisi" name="transmission" error={errorFor("transmission")}>
+        <select
+          id="transmission"
+          name="transmission"
+          required
+          defaultValue={listing?.transmission ?? "Manual"}
+          className={inputClasses}
+        >
+          <option value="Manual">Manual</option>
+          <option value="Automatic">Automatic</option>
+        </select>
+      </FormField>
+      <FormField label="Bahan bakar" name="fuelType" error={errorFor("fuelType")}>
+        <select
+          id="fuelType"
+          name="fuelType"
+          required
+          defaultValue={listing?.fuelType ?? "Bensin"}
+          className={inputClasses}
+        >
+          <option value="Bensin">Bensin</option>
+          <option value="Diesel">Diesel</option>
+          <option value="Hybrid">Hybrid</option>
+          <option value="Listrik">Listrik</option>
+        </select>
+      </FormField>
+      <FormField label="Lokasi" name="location" error={errorFor("location")}>
+        <input
+          id="location"
+          name="location"
+          type="text"
+          required
+          defaultValue={listing?.location ?? ""}
+          placeholder="Jakarta Selatan"
           className={inputClasses}
         />
       </FormField>

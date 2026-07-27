@@ -12,7 +12,7 @@ export function Pagination({
 }) {
   if (totalPages <= 1) return null;
 
-  const disabled = `${buttonClasses("secondary")} pointer-events-none text-slate-400`;
+  const disabled = `${buttonClasses("secondary")} pointer-events-none text-ink-muted`;
 
   return (
     <nav className="flex items-center justify-between gap-4" aria-label="Navigasi halaman">
@@ -23,7 +23,7 @@ export function Pagination({
       ) : (
         <span className={disabled}>← Sebelumnya</span>
       )}
-      <span className="text-xs text-slate-500">
+      <span className="text-xs text-ink-muted">
         Halaman {page} dari {totalPages}
       </span>
       {page < totalPages ? (

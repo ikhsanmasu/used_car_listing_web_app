@@ -2,7 +2,7 @@ import Link from "next/link";
 import { getAdminListings } from "@/lib/listings";
 import { formatDateTime, formatIdr } from "@/lib/format";
 import { StatusBadge } from "@/components/StatusBadge";
-import { EmptyState } from "@/components/EmptyState";
+import { StateBlock } from "@/components/StateBlock";
 import { buttonClasses } from "@/components/Button";
 import { ConfirmDialog } from "@/components/ConfirmDialog";
 import { deleteListingAction } from "./actions";
@@ -22,41 +22,43 @@ export default async function AdminPage({
   return (
     <>
       <div className="flex items-center justify-between gap-4">
-        <h1 className="text-2xl font-semibold text-slate-900 sm:text-3xl">Kelola Listing</h1>
+        <h1 className="font-display text-3xl font-extrabold tracking-tight text-ink">
+          Kelola Listing
+        </h1>
         <Link href="/admin/listings/new" className={buttonClasses("primary")}>
           + Tambah Listing
         </Link>
       </div>
       {errorMessage ? (
-        <p role="alert" className="rounded-md border border-red-300 bg-red-50 p-4 text-sm text-red-800">
+        <p role="alert" className="rounded-md bg-sold-bg p-4 text-sm text-sold-ink">
           {errorMessage}
         </p>
       ) : null}
       {listings.length === 0 ? (
-        <EmptyState
-          title="Belum ada listing."
-          body="Buat listing pertama kamu untuk mulai menjual."
+        <StateBlock
+          title="Belum ada iklan."
+          body="Pasang iklan pertama kamu, prosesnya sekitar 5 menit."
           actionHref="/admin/listings/new"
-          actionLabel="+ Tambah Listing"
+          actionLabel="Pasang iklan"
         />
       ) : (
-        <div className="overflow-x-auto rounded-lg border border-slate-200 bg-white shadow-sm">
+        <div className="overflow-x-auto rounded-md bg-white">
           <table className="w-full text-sm">
             <thead>
               <tr>
-                <th scope="col" className="bg-slate-100 p-4 text-left font-semibold text-slate-600">
+                <th scope="col" className="bg-neutral p-4 text-left font-semibold text-ink-muted">
                   Mobil
                 </th>
-                <th scope="col" className="bg-slate-100 p-4 text-left font-semibold text-slate-600">
+                <th scope="col" className="bg-neutral p-4 text-left font-semibold text-ink-muted">
                   Harga
                 </th>
-                <th scope="col" className="bg-slate-100 p-4 text-left font-semibold text-slate-600">
+                <th scope="col" className="bg-neutral p-4 text-left font-semibold text-ink-muted">
                   Status
                 </th>
-                <th scope="col" className="bg-slate-100 p-4 text-left font-semibold text-slate-600">
+                <th scope="col" className="bg-neutral p-4 text-left font-semibold text-ink-muted">
                   Diubah
                 </th>
-                <th scope="col" className="bg-slate-100 p-4 text-left font-semibold text-slate-600">
+                <th scope="col" className="bg-neutral p-4 text-left font-semibold text-ink-muted">
                   Aksi
                 </th>
               </tr>
@@ -64,20 +66,22 @@ export default async function AdminPage({
             <tbody>
               {listings.map((listing) => (
                 <tr key={listing.id}>
-                  <td className="border-t border-slate-200 p-4">
-                    <span className="font-semibold text-slate-900">
+                  <td className="border-t border-hairline p-4">
+                    <span className="font-semibold text-ink">
                       {listing.make} {listing.model}
                     </span>
-                    <span className="block text-xs text-slate-500">{listing.year}</span>
+                    <span className="block text-xs text-ink-muted">{listing.year}</span>
                   </td>
-                  <td className="border-t border-slate-200 p-4">{formatIdr(listing.priceIdr)}</td>
-                  <td className="border-t border-slate-200 p-4">
+                  <td className="border-t border-hairline p-4 font-data">
+                    {formatIdr(listing.priceIdr)}
+                  </td>
+                  <td className="border-t border-hairline p-4">
                     <StatusBadge status={listing.status} />
                   </td>
-                  <td className="border-t border-slate-200 p-4 text-xs text-slate-500">
+                  <td className="border-t border-hairline p-4 text-xs text-ink-muted">
                     {formatDateTime(listing.updatedAt)}
                   </td>
-                  <td className="border-t border-slate-200 p-4">
+                  <td className="border-t border-hairline p-4">
                     <div className="flex flex-wrap gap-2">
                       <Link
                         href={`/admin/listings/${listing.id}/edit`}
