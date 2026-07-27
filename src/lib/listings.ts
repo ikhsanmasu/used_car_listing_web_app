@@ -12,7 +12,7 @@ export function canTransition(from: ListingStatus, to: ListingStatus): boolean {
   return ALLOWED_TRANSITIONS[from].includes(to);
 }
 
-export const PUBLIC_SORTS = {
+const PUBLIC_SORTS = {
   newest: { createdAt: "desc" },
   "price-asc": { priceIdr: "asc" },
   "price-desc": { priceIdr: "desc" },
@@ -20,7 +20,7 @@ export const PUBLIC_SORTS = {
   "year-desc": { year: "desc" },
 } as const satisfies Record<SortOption, Prisma.ListingOrderByWithRelationInput>;
 
-export const PUBLIC_PAGE_SIZE = 12;
+const PUBLIC_PAGE_SIZE = 12;
 
 export function buildPublicWhere(query: ListingQuery): Prisma.ListingWhereInput {
   const and: Prisma.ListingWhereInput[] = [{ status: "PUBLISHED" }];

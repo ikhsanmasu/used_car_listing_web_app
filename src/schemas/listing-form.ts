@@ -30,5 +30,3 @@ export const listingFormSchema = z.object({
       .optional()
   ),
 });
-
-export type ListingFormInput = z.infer<typeof listingFormSchema>;

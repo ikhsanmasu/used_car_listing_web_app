@@ -20,6 +20,62 @@ This log is the raw material for the graded write-up, which explicitly asks: *wh
 
 ## Entries
 
+### 5.3 — final sweep
+- Tool: Claude Code (Kimi K3)
+- Asked: fresh-clone test, TODO sweep, demo prep.
+- Accepted as-is: fresh clone built + smoke-passed (proof in 5.1); no TODO/FIXME in src; demo flow documented in WRITEUP.md — rehearsal itself is the human's job (and the smoke test already walks the exact demo path: search → login → create → publish → sold).
+- Changed: nothing.
+- Rejected: nothing.
+- Notes: —
+
+### 5.2 — write-up
+- Tool: Claude Code (Kimi K3)
+- Asked: fill docs/WRITEUP.md from the log — 1 page, plain language, honest accepted/changed/rejected.
+- Accepted as-is: only real log entries used (Prisma 7 rejection, blank-param coercion, marker collisions, streaming 404 regression, reviewer's dead exports).
+- Changed: nothing.
+- Rejected: nothing.
+- Notes: —
+
+### 5.1 — README
+- Tool: Claude Code (Kimi K3)
+- Asked: README a stranger can follow in <5 minutes + decisions + known limitations.
+- Accepted as-is: VERIFY line passed literally — fresh `git clone` → install → cp .env → migrate → seed → build → smoke PASS + 26 tests green, all in the clone.
+- Changed: nothing.
+- Rejected: nothing.
+- Notes: —
+
+### 4.4 — full gate
+- Tool: Claude Code (Kimi K3)
+- Asked: typecheck + lint + test + build + smoke in one run.
+- Accepted as-is: all green; 26 unit tests, ~30 HTTP assertions.
+- Changed: nothing.
+- Rejected: nothing.
+- Notes: —
+
+### 4.3 — security & robustness checklist
+- Tool: Claude Code (Kimi K3)
+- Asked: verify every server action guarded + Zod-validated, env only via env.ts, .env ignored, no secrets in history, no silent error paths.
+- Accepted as-is, with evidence: grep shows isAdmin() at the top of all 4 admin actions + requireAdmin() in the panel layout; `git ls-files` confirms .env untracked; ADMIN_PASSWORD appears only as env references, test fixtures, and the documented demo value in .env.example; transitions use conditional updateMany; cookie is httpOnly + sameSite=lax + secure-in-prod; error paths surface typed errors/banners (no empty catches — confirmed by the independent reviewer's repo-wide grep).
+- Changed: nothing.
+- Rejected: adding Zod schemas for the `?error=` display string and the login password (reviewer nits) — display-only/compare-only values where typeof narrowing is the right tool; ceremony without a constraint. Documented as considered-and-rejected.
+- Notes: —
+
+### 4.2 — de-slop sweep + independent review
+- Tool: Claude Code (Kimi K3) + independent reviewer subagent (general-purpose, 56 tool calls)
+- Asked: mechanical sweep (console.log/TODO/unused deps/env access) + full-tree review against AGENTS.md.
+- Accepted as-is: mechanical sweep clean; reviewer confirmed architecture invariants (conditional updateMany, action guards, sort whitelist, no any, all client components justified, all deps used).
+- Changed: reviewer returned VIOLATIONS — 4 genuinely unused exports (ListingFormInput, PUBLIC_SORTS, PUBLIC_PAGE_SIZE, ButtonVariant). All 4 fixed (removed/unexported) + its package.json nit taken (prisma CLI → devDependencies). Re-review after fixes: CLEAN.
+- Rejected: nothing in code; two reviewer nits rejected with reasoning (see 4.3).
+- Notes: exactly what the review loop exists for — "exported ≠ used" is the slop you don't see in your own diff.
+
+### 4.1 — loading & error states (+ a real regression caught)
+- Tool: Claude Code (Kimi K3)
+- Asked: loading skeletons + error.tsx per DESIGN; smoke already existed.
+- Accepted as-is: grid skeleton + error boundary with reset.
+- Changed: adding loading.tsx REGRESSED the detail page's 404 — with a loading boundary in the segment chain, the 200 shell streams before notFound() resolves, so draft/unknown listings returned HTTP 200 with 404 content (caught by smoke immediately). Fix: grid loading scoped into a `(home)` route group (skeleton kept for the grid, nothing in the detail chain). Bonus discovery: PowerShell wildcard made the first file deletion silently fail — `[id]` is a character class; `-LiteralPath` required. Both recorded for the write-up.
+- Rejected: detail-page skeleton (correct 404 status beats a loading shimmer on a fast local page).
+- Notes: —
+
 ### 3.5 — lifecycle transitions (conditional update)
 - Tool: Claude Code (Kimi K3)
 - Asked: transition buttons driven by canTransition + action with requireAdmin, re-read, conditional updateMany.

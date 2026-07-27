@@ -56,18 +56,18 @@ Tasks tagged **[HUMAN]** are executed by the human — installs, scaffolding, an
 
 ## Phase 4 — Hardening & polish
 
-- [ ] 4.1 `loading.tsx` (grid + detail), `error.tsx`, mutation pending/error surfaces; `scripts/smoke.mjs` — spawns the built app (`node_modules/next/dist/bin/next start` on a test port, direct node child so kill is reliable), polls readiness, asserts over HTTP: `/` 200 + marker, a filter combo 200, `/listings/<published>` 200, `/listings/<draft>` 404, `/admin` → login redirect; kills the child; exit non-zero on any failure.
+- [x] 4.1 `loading.tsx` (grid + detail), `error.tsx`, mutation pending/error surfaces; `scripts/smoke.mjs` — spawns the built app (`node_modules/next/dist/bin/next start` on a test port, direct node child so kill is reliable), polls readiness, asserts over HTTP: `/` 200 + marker, a filter combo 200, `/listings/<published>` 200, `/listings/<draft>` 404, `/admin` → login redirect; kills the child; exit non-zero on any failure.
       Verify: `node scripts/smoke.mjs` exits 0.
-- [ ] 4.2 De-slop sweep per AGENTS.md: dead code, restating comments, stray logs, unused exports/deps.
+- [x] 4.2 De-slop sweep per AGENTS.md: dead code, restating comments, stray logs, unused exports/deps.
       Verify: `git grep "console.log" src` empty; `git grep "TODO\|FIXME" src` empty; lint clean.
-- [ ] 4.3 Security/robustness checklist: every server action guarded + Zod-validated, env only via `env.ts`, `.env` ignored, no secrets in git history, error paths surfaced (no silent catches).
+- [x] 4.3 Security/robustness checklist: every server action guarded + Zod-validated, env only via `env.ts`, `.env` ignored, no secrets in git history, error paths surfaced (no silent catches).
       Verify: checklist results appended to AI_USAGE_LOG; `/ship-check` clean.
-- [ ] 4.4 Full gate in one run: `npm run typecheck && npm run lint && npm run test && npm run build && node scripts/smoke.mjs`.
+- [x] 4.4 Full gate in one run: `npm run typecheck && npm run lint && npm run test && npm run build && node scripts/smoke.mjs`.
       Verify: all green.
 
 ## Phase 5 — Docs & submission
 
-- [ ] 5.1 README: prerequisites (Node ≥ 20), install, `cp .env.example .env` + fill, migrate, seed, dev, admin login, scripts table, stack summary + 3 key decisions (Int32 price cap, unpublish rationale, URL-state filters), known limitations (no rate limiting, single admin, URL-string images), AI feature parked note (SPEC §7).
+- [x] 5.1 README: prerequisites (Node ≥ 20), install, `cp .env.example .env` + fill, migrate, seed, dev, admin login, scripts table, stack summary + 3 key decisions (Int32 price cap, unpublish rationale, URL-state filters), known limitations (no rate limiting, single admin, URL-string images), AI feature parked note (SPEC §7).
       Verify: follow it verbatim in a fresh clone — it works.
-- [ ] 5.2 Write-up: fill `docs/WRITEUP.md` from `docs/AI_USAGE_LOG.md` (honest accepted/changed/rejected — use only real entries).
-- [ ] 5.3 Final sweep: fresh-clone test, no leftover TODOs, demo rehearsed per WRITEUP's flow (public → admin → lifecycle → decision deep-dive → process).
+- [x] 5.2 Write-up: fill `docs/WRITEUP.md` from `docs/AI_USAGE_LOG.md` (honest accepted/changed/rejected — use only real entries).
+- [x] 5.3 Final sweep: fresh-clone test, no leftover TODOs, demo rehearsed per WRITEUP's flow (public → admin → lifecycle → decision deep-dive → process).

@@ -9,7 +9,7 @@ const variants = {
   danger: "bg-red-600 text-white hover:bg-red-700",
 } as const;
 
-export type ButtonVariant = keyof typeof variants;
+type ButtonVariant = keyof typeof variants;
 
 export function buttonClasses(variant: ButtonVariant): string {
   return `${base} ${variants[variant]}`;
