@@ -4,6 +4,7 @@ const envSchema = z.object({
   DATABASE_URL: z.string().min(1, "DATABASE_URL must not be empty"),
   ADMIN_PASSWORD: z.string().min(1, "ADMIN_PASSWORD must not be empty"),
   NODE_ENV: z.enum(["development", "test", "production"]).default("development"),
+  OPENAI_API_KEY: z.string().optional(),
 });
 
 export function loadEnv(source: Record<string, string | undefined> = process.env) {

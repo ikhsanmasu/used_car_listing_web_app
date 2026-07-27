@@ -4,6 +4,7 @@ import Link from "next/link";
 import type { Listing, ListingImage } from "@prisma/client";
 import { formatKm, formatCc, formatTax } from "@/lib/format";
 import { PriceTag } from "./PriceTag";
+import { AIButton } from "./AIButton";
 
 type ListingWithImages = Listing & { images: ListingImage[] };
 
@@ -69,17 +70,20 @@ export function CarCard({
 
       {showDetail ? (
         <div className="border-t border-hairline px-4 pb-4">
-          <button
-            type="button"
-            onClick={(e) => {
-              e.preventDefault();
-              onToggle();
-            }}
-            className="flex w-full items-center gap-1 py-2 text-xs font-semibold text-ink-muted hover:text-ink focus:outline-none focus:ring-2 focus:ring-ink"
-          >
-            <span className={`transition-transform ${expanded ? "rotate-90" : ""}`}>▸</span>
-            {expanded ? "Sembunyikan detail" : "Lihat detail"}
-          </button>
+          <div className="flex items-center gap-2 py-2">
+            <button
+              type="button"
+              onClick={(e) => {
+                e.preventDefault();
+                onToggle();
+              }}
+              className="flex flex-1 items-center gap-1 text-xs font-semibold text-ink-muted hover:text-ink focus:outline-none focus:ring-2 focus:ring-ink"
+            >
+              <span className={`transition-transform ${expanded ? "rotate-90" : ""}`}>▸</span>
+              {expanded ? "Sembunyikan detail" : "Lihat detail"}
+            </button>
+            <AIButton listingId={listing.id} />
+          </div>
           {expanded ? (
             <div className="mt-1 grid grid-cols-2 gap-x-4 gap-y-1 text-sm">
               {listing.plate ? (

@@ -6,6 +6,7 @@ import { PriceTag } from "@/components/PriceTag";
 import { SpecTable } from "@/components/SpecTable";
 import { StatusBadge } from "@/components/StatusBadge";
 import { ImageGallery } from "@/components/ImageGallery";
+import { AIButton } from "@/components/AIButton";
 
 export const dynamic = "force-dynamic";
 
@@ -41,12 +42,15 @@ export default async function ListingDetailPage({
 
   return (
     <div className="mx-auto max-w-3xl space-y-6">
-      <Link
-        href="/"
-        className="inline-block rounded-md px-2 py-1 text-sm text-ink-muted hover:text-ink focus:outline-none focus:ring-2 focus:ring-ink"
-      >
-        ← Kembali ke daftar
-      </Link>
+      <div className="flex items-center justify-between">
+        <Link
+          href="/"
+          className="inline-block rounded-md px-2 py-1 text-sm text-ink-muted hover:text-ink focus:outline-none focus:ring-2 focus:ring-ink"
+        >
+          ← Kembali ke daftar
+        </Link>
+        <AIButton listingId={listing.id} />
+      </div>
       <article className="overflow-hidden rounded-md bg-white">
         <ImageGallery
           images={listing.images.map((img) => ({ url: img.url, alt }))}
