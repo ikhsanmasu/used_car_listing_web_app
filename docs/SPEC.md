@@ -38,7 +38,7 @@ Invariants — enforced by one Zod schema (`listingFormSchema`) at **every** wri
 - `mileageKm`: int, 0 .. 2.000.000.
 - `priceIdr`: int, 1.000.000 .. 2.000.000.000. NOTE: Prisma `Int` is 32-bit signed (max 2.147.483.647) — this cap keeps us safely below it. Deliberate decision, documented in README.
 - `description`: trimmed, 1–2000 chars.
-- `imageUrl`: optional; if present must be a valid http(s) URL, ≤500 chars. Rendered with a plain `<img>` (avoids `next/image` remotePatterns config); when null, render a placeholder block.
+- `imageUrl`: optional; if present must be an http(s) URL or a root-relative path (`/…`, for local assets under `public/`), ≤500 chars. Rendered with a plain `<img>` (avoids `next/image` remotePatterns config); when null, render a placeholder block.
 
 ## 3. Lifecycle rules
 

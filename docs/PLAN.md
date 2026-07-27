@@ -19,13 +19,13 @@ Tasks tagged **[HUMAN]** are executed by the human — installs, scaffolding, an
 
 ## Phase 1 — Data layer
 
-- [ ] 1.1 `prisma/seed.mjs` (plain JS, no extra deps): ~20 Indonesian-market listings, ≥13 PUBLISHED, rest DRAFT/SOLD per SPEC §6; idempotent (deleteMany → createMany). Wire `"prisma": { "seed": "node prisma/seed.mjs" }`.
+- [x] 1.1 `prisma/seed.mjs` (plain JS, no extra deps): ~20 Indonesian-market listings, ≥13 PUBLISHED, rest DRAFT/SOLD per SPEC §6; idempotent (deleteMany → createMany). Wire `"prisma": { "seed": "node prisma/seed.mjs" }`.
       Verify: run `npx prisma db seed` twice; `SELECT COUNT(*)` identical both runs (`npx prisma db execute --stdin`).
-- [ ] 1.2 `canTransition(from, to)` per SPEC §3 in `src/lib/listings.ts` + exhaustive 3×3 Vitest matrix.
+- [x] 1.2 `canTransition(from, to)` per SPEC §3 in `src/lib/listings.ts` + exhaustive 3×3 Vitest matrix.
       Verify: `npm run test` green.
-- [ ] 1.3 `src/schemas/listing-query.ts` (Zod: search, make, yearMin/yearMax, priceMin/priceMax, mileageMax, sort enum, page; invalid → defaults) + pure `buildPublicWhere(parsed)` + `getPublicListings(...)` / `getListing(id)` in `src/lib/listings.ts`. Unit tests for schema + where-builder (incl. multi-term search semantics from SPEC §4).
+- [x] 1.3 `src/schemas/listing-query.ts` (Zod: search, make, yearMin/yearMax, priceMin/priceMax, mileageMax, sort enum, page; invalid → defaults) + pure `buildPublicWhere(parsed)` + `getPublicListings(...)` / `getListing(id)` in `src/lib/listings.ts`. Unit tests for schema + where-builder (incl. multi-term search semantics from SPEC §4).
       Verify: tests green — defaults applied, garbage params dropped, combined filters produce the expected where shape.
-- [ ] 1.4 `src/schemas/listing-form.ts` per SPEC §2 invariants + `src/lib/format.ts` (`formatIdr`, `formatKm`) + boundary tests (year bounds, price cap incl. Int32 ceiling, URL check, trimming).
+- [x] 1.4 `src/schemas/listing-form.ts` per SPEC §2 invariants + `src/lib/format.ts` (`formatIdr`, `formatKm`) + boundary tests (year bounds, price cap incl. Int32 ceiling, URL check, trimming).
       Verify: tests green.
 
 ## Phase 2 — Public site

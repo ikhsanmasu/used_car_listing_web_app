@@ -20,6 +20,38 @@ This log is the raw material for the graded write-up, which explicitly asks: *wh
 
 ## Entries
 
+### 1.4 — listing form schema + formatters
+- Tool: Claude Code (Kimi K3)
+- Asked: `listingFormSchema` per SPEC §2 invariants; `formatIdr`/`formatKm`; boundary tests.
+- Accepted as-is: zod v4 string-shorthand error messages work everywhere — deliberately avoided version-sensitive APIs (`z.url()`, coerce param objects) so the schema survives a major zod bump.
+- Changed: SPEC §2 amended — `imageUrl` also accepts root-relative paths (`/images/...`) so seeds can use committed local assets; a URL-string-only app that breaks offline is worse, and the invariant now matches reality.
+- Rejected: nothing.
+- Notes: Intl `id-ID` currency output uses a non-breaking space after "Rp" — tests assert parts, not exact strings (classic brittle-test trap).
+
+### 1.3 — public query layer
+- Tool: Claude Code (Kimi K3)
+- Asked: query-params Zod schema (garbage → defaults), pure `buildPublicWhere`, `getPublicListings`/`getListing`/`getPublicMakes`.
+- Accepted as-is: split between pure (testable, no DB) and IO functions — tests cover semantics without a DB harness.
+- Changed: blank-string params (`?mileageMax=`) are preprocessed to `undefined` — without it, an empty filter would coerce to 0 and silently hide every car. Caught by a test, not by luck.
+- Rejected: `mode: "insensitive"` in Prisma queries — unsupported on SQLite; SQLite LIKE is already case-insensitive for ASCII, documented instead.
+- Notes: —
+
+### 1.2 — canTransition + exhaustive tests
+- Tool: Claude Code (Kimi K3)
+- Asked: `canTransition` per SPEC §3 + full 3×3 matrix test.
+- Accepted as-is: table-driven `Record<ListingStatus, readonly ListingStatus[]>` — the matrix IS the test, no per-case boilerplate.
+- Changed: nothing.
+- Rejected: nothing.
+- Notes: —
+
+### 1.1 — seed script
+- Tool: Claude Code (Kimi K3)
+- Asked: ~20 Indonesian-market listings, ≥13 PUBLISHED, idempotent.
+- Accepted as-is: plain `.mjs` with `deleteMany` → `createMany`; staggered `createdAt` so newest-sort is deterministic across pages.
+- Changed: 14 PUBLISHED / 3 DRAFT / 3 SOLD distribution (SOLD items make the public "SOLD badge" behavior demoable).
+- Rejected: `tsx` for seeding (extra dev dep for one script) and remote stock-photo URLs (offline demos break); three hand-written SVG placeholders under `public/images/cars/` instead.
+- Notes: Prisma 6.19 warns `package.json#prisma` seed config is deprecated toward `prisma.config.ts` — accepted the warning; the config file exists for Prisma 7 which we deliberately don't use.
+
 ### 0.3 — Prisma schema + first migration
 - Tool: Claude Code (Kimi K3), single-session mode under human's blanket go-ahead
 - Asked: schema per SPEC §2, `src/lib/db.ts` singleton, initial migration.
