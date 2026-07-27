@@ -1,5 +1,6 @@
 "use client";
 
+import { useState, useCallback } from "react";
 import Link from "next/link";
 import type { Listing, ListingImage } from "@prisma/client";
 import { formatKm, formatCc, formatTax } from "@/lib/format";
@@ -27,9 +28,29 @@ export function CarCard({
   expanded: boolean;
   onToggle: () => void;
 }) {
-  const firstImage = listing.images[0];
+  const [imgIdx, setImgIdx] = useState(0);
   const imageCount = listing.images.length;
   const showDetail = hasDetail(listing);
+
+  const prevImage = useCallback(
+    (e: React.MouseEvent) => {
+      e.preventDefault();
+      e.stopPropagation();
+      setImgIdx((prev) => (prev === 0 ? imageCount - 1 : prev - 1));
+    },
+    [imageCount]
+  );
+
+  const nextImage = useCallback(
+    (e: React.MouseEvent) => {
+      e.preventDefault();
+      e.stopPropagation();
+      setImgIdx((prev) => (prev === imageCount - 1 ? 0 : prev + 1));
+    },
+    [imageCount]
+  );
+
+  const currentImage = listing.images[imgIdx];
 
   return (
     <article className="group overflow-hidden rounded-md bg-white focus-within:ring-2 focus-within:ring-ink">
@@ -39,10 +60,10 @@ export function CarCard({
         tabIndex={-1}
       >
         <div className="relative">
-          {firstImage ? (
+          {currentImage ? (
             <img
-              src={firstImage.url}
-              alt={`${listing.make} ${listing.model} ${listing.year}`}
+              src={currentImage.url}
+              alt={`${listing.make} ${listing.model} ${listing.year} (${imgIdx + 1}/${imageCount})`}
               className="aspect-[4/3] w-full object-cover"
             />
           ) : (
@@ -50,10 +71,48 @@ export function CarCard({
               <span className="text-sm text-ink-muted">Foto belum diunggah</span>
             </div>
           )}
+
+          {/* Carousel arrows — visible on hover */}
           {imageCount > 1 ? (
-            <span className="absolute bottom-2 right-2 rounded-full bg-ink/70 px-2 py-0.5 text-xs text-white">
-              +{imageCount - 1}
-            </span>
+            <>
+              <button
+                type="button"
+                onClick={prevImage}
+                className="absolute left-2 top-1/2 -translate-y-1/2 flex h-7 w-7 items-center justify-center rounded-full bg-ink/60 text-white opacity-0 transition-opacity group-hover:opacity-100 hover:bg-ink/80"
+                aria-label="Gambar sebelumnya"
+              >
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M15 18l-6-6 6-6" />
+                </svg>
+              </button>
+              <button
+                type="button"
+                onClick={nextImage}
+                className="absolute right-2 top-1/2 -translate-y-1/2 flex h-7 w-7 items-center justify-center rounded-full bg-ink/60 text-white opacity-0 transition-opacity group-hover:opacity-100 hover:bg-ink/80"
+                aria-label="Gambar berikutnya"
+              >
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M9 18l6-6-6-6" />
+                </svg>
+              </button>
+
+              {/* Dot indicators */}
+              <div className="absolute bottom-2 left-0 right-0 flex justify-center gap-1 opacity-0 transition-opacity group-hover:opacity-100">
+                {listing.images.map((_, i) => (
+                  <span
+                    key={i}
+                    className={`block h-1.5 rounded-full transition-all ${
+                      i === imgIdx ? "w-3 bg-white" : "w-1.5 bg-white/60"
+                    }`}
+                  />
+                ))}
+              </div>
+
+              {/* Image counter */}
+              <span className="absolute bottom-2 right-2 rounded-full bg-ink/70 px-2 py-0.5 text-xs text-white">
+                {imgIdx + 1}/{imageCount}
+              </span>
+            </>
           ) : null}
         </div>
         <PriceTag priceIdr={listing.priceIdr} size="card" />
