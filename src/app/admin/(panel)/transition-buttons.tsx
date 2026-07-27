@@ -36,7 +36,7 @@ export function TransitionButtons({ id, status }: { id: string; status: ListingS
             <button
               type="submit"
               title={icon.title}
-              className="inline-flex items-center justify-center rounded-md border border-hairline bg-white p-1.5 text-ink-muted hover:bg-paper hover:text-ink focus:outline-none focus:ring-2 focus:ring-ink"
+              className="inline-flex items-center justify-center rounded-md p-1 text-ink-muted hover:bg-surface hover:text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2"
             >
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-label={icon.label}>
                 <path d={icon.path} />

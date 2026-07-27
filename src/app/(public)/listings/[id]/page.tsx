@@ -41,47 +41,47 @@ export default async function ListingDetailPage({
   }
 
   return (
-    <div className="mx-auto max-w-3xl space-y-6">
+    <div className="mx-auto max-w-4xl space-y-6">
       <div className="flex items-center justify-between">
         <Link
           href="/"
-          className="inline-block rounded-md px-2 py-1 text-sm text-ink-muted hover:text-ink focus:outline-none focus:ring-2 focus:ring-ink"
+          className="inline-block rounded-md px-2 py-1 text-sm text-steel hover:text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2"
         >
           ← Kembali ke daftar
         </Link>
         <AIButton listingId={listing.id} />
       </div>
-      <article className="overflow-hidden rounded-md bg-white">
+      <article className="overflow-hidden bg-surface">
         <ImageGallery
           images={listing.images.map((img) => ({ url: img.url, alt }))}
         />
         <PriceTag priceIdr={listing.priceIdr} size="detail" />
         <div className="space-y-6 p-6">
           <div className="flex items-start justify-between gap-4">
-            <h1 className="font-display text-3xl font-extrabold tracking-tight text-ink">
+            <h1 className="font-display text-3xl font-semibold italic text-ink">
               {listing.make} {listing.model} ({listing.year})
             </h1>
             {listing.status === "SOLD" ? <StatusBadge status={listing.status} /> : null}
           </div>
           <section>
-            <h2 className="mb-2 font-display text-xl font-bold tracking-tight text-ink">
+            <h2 className="mb-2 font-display text-xl font-semibold italic text-ink">
               Spesifikasi
             </h2>
             <SpecTable rows={specRows} />
           </section>
           {bonusRows.length > 0 ? (
             <section>
-              <h2 className="mb-2 font-display text-xl font-bold tracking-tight text-ink">
+              <h2 className="mb-2 font-display text-xl font-semibold italic text-ink">
                 Dokumen & Pajak
               </h2>
               <SpecTable rows={bonusRows} />
             </section>
           ) : null}
           <section>
-            <h2 className="mb-2 font-display text-xl font-bold tracking-tight text-ink">
+            <h2 className="mb-2 font-display text-xl font-semibold italic text-ink">
               Deskripsi
             </h2>
-            <p className="whitespace-pre-line text-base text-ink">{listing.description}</p>
+            <p className="font-body text-base leading-relaxed whitespace-pre-line text-ink">{listing.description}</p>
           </section>
         </div>
       </article>

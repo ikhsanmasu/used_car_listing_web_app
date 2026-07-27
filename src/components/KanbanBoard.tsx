@@ -81,8 +81,8 @@ function KanbanColumn({
     <div
       className={`flex flex-col rounded-md p-4 space-y-3 min-h-[200px] transition-colors ${
         isDropTarget
-          ? "bg-published-bg/50 ring-2 ring-published-ink"
-          : "bg-neutral"
+          ? "border-2 border-dashed border-clay bg-clay-light/50"
+          : "bg-surface"
       }`}
       onDragOver={(e) => {
         e.preventDefault();
@@ -96,8 +96,8 @@ function KanbanColumn({
     >
       {/* Column header */}
       <div className="flex items-center gap-2">
-        <h2 className="text-sm font-semibold text-ink">{label}</h2>
-        <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-white px-1.5 text-xs font-semibold text-ink-muted ring-1 ring-hairline">
+        <h2 className="font-display text-sm font-semibold italic text-ink">{label}</h2>
+        <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-paper px-1.5 text-xs font-semibold text-ink-muted">
           {processed.length}
         </span>
         {status === "DRAFT" && createAction ? (
@@ -121,13 +121,13 @@ function KanbanColumn({
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Cari…"
-            className="w-full rounded-md border border-hairline bg-white py-1.5 pl-8 pr-2 text-xs focus:outline-none focus:ring-2 focus:ring-ink"
+            className="w-full rounded-md border border-border bg-paper py-1.5 pl-8 pr-2 text-xs focus:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2"
           />
         </div>
         <select
           value={sort}
           onChange={(e) => setSort(e.target.value)}
-          className="w-[110px] shrink-0 rounded-md border border-hairline bg-white px-1.5 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-ink"
+          className="w-[110px] shrink-0 rounded-md border border-border bg-paper px-1.5 py-1.5 text-xs focus:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2"
         >
           <option value="newest">Terbaru</option>
           <option value="price-asc">Trmurah</option>

@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { buttonClasses } from "./Button";
 
 export function Pagination({
   page,
@@ -12,26 +11,24 @@ export function Pagination({
 }) {
   if (totalPages <= 1) return null;
 
-  const disabled = `${buttonClasses("secondary")} pointer-events-none text-ink-muted`;
-
   return (
     <nav className="flex items-center justify-between gap-4" aria-label="Navigasi halaman">
       {page > 1 ? (
-        <Link href={buildHref(page - 1)} className={buttonClasses("secondary")}>
+        <Link href={buildHref(page - 1)} className="text-sm text-steel underline hover:text-ink">
           ← Sebelumnya
         </Link>
       ) : (
-        <span className={disabled}>← Sebelumnya</span>
+        <span className="text-sm text-ink-muted">← Sebelumnya</span>
       )}
-      <span className="text-xs text-ink-muted">
+      <span className="text-xs text-steel">
         Halaman {page} dari {totalPages}
       </span>
       {page < totalPages ? (
-        <Link href={buildHref(page + 1)} className={buttonClasses("secondary")}>
+        <Link href={buildHref(page + 1)} className="text-sm text-steel underline hover:text-ink">
           Berikutnya →
         </Link>
       ) : (
-        <span className={disabled}>Berikutnya →</span>
+        <span className="text-sm text-ink-muted">Berikutnya →</span>
       )}
     </nav>
   );

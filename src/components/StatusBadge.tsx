@@ -1,9 +1,9 @@
 import { ListingStatus } from "@prisma/client";
 
 const styles: Record<ListingStatus, string> = {
-  DRAFT: "bg-neutral text-ink-muted",
-  PUBLISHED: "bg-published-bg text-published-ink",
-  SOLD: "bg-sold-bg text-sold-ink",
+  DRAFT: "bg-border text-steel",
+  PUBLISHED: "bg-pine-light text-pine",
+  SOLD: "bg-clay-light text-clay",
 };
 
 const labels: Record<ListingStatus, string> = {
@@ -15,7 +15,7 @@ const labels: Record<ListingStatus, string> = {
 export function StatusBadge({ status }: { status: ListingStatus }) {
   return (
     <span
-      className={`inline-block rounded-full px-2.5 py-0.5 text-xs font-semibold ${styles[status]}`}
+      className={`inline-block rounded-full px-2.5 py-0.5 text-xs font-semibold tracking-wide uppercase ${styles[status]}`}
     >
       {labels[status]}
     </span>

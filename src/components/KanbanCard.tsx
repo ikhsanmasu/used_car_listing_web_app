@@ -44,11 +44,11 @@ export function KanbanCard({
     <div
       draggable
       onDragStart={onDragStart}
-      className="group cursor-grab rounded-md bg-white ring-1 ring-hairline hover:bg-paper active:cursor-grabbing transition-colors"
+      className="group cursor-grab rounded-md bg-paper border border-border hover:bg-surface active:cursor-grabbing transition-colors"
     >
       {/* Thumbnail + info row */}
-      <div className="pointer-events-none flex gap-3 p-3">
-        <div className="h-20 w-[100px] shrink-0 overflow-hidden rounded-md bg-neutral">
+      <div className="pointer-events-none flex gap-3 p-2.5">
+        <div className="h-24 w-[100px] shrink-0 overflow-hidden rounded-md bg-border">
           {firstImage ? (
             <img
               src={firstImage.url}
@@ -62,18 +62,18 @@ export function KanbanCard({
           )}
         </div>
         <div className="min-w-0 flex-1 space-y-1">
-          <span className="block text-sm font-semibold text-ink truncate">
+          <span className="block font-body font-medium text-sm text-ink truncate">
             {listing.make} {listing.model} ({listing.year})
           </span>
-          <p className="font-data text-sm text-ink-muted">{formatIdr(listing.priceIdr)}</p>
-          <p className="text-xs text-ink-muted truncate">
+          <p className="font-data text-sm text-ink">{formatIdr(listing.priceIdr)}</p>
+          <p className="text-xs text-steel truncate">
             {formatKm(listing.mileageKm)} · {listing.transmission} · {listing.location}
           </p>
         </div>
       </div>
 
       {/* Actions */}
-      <div className="pointer-events-auto flex flex-wrap items-center gap-1 border-t border-hairline px-3 py-2">
+      <div className="pointer-events-auto flex flex-wrap items-center gap-0.5 border-t border-border px-2.5 py-1.5">
         <EditListingModal listing={listing} updateAction={updateAction} />
         {actions}
         {showDetail ? (
@@ -81,7 +81,7 @@ export function KanbanCard({
             type="button"
             title={expanded ? "Sembunyikan detail" : "Lihat detail"}
             onClick={() => setExpanded((p) => !p)}
-            className="ml-auto inline-flex items-center justify-center rounded-md p-1.5 text-ink-muted hover:bg-paper hover:text-ink focus:outline-none focus:ring-2 focus:ring-ink"
+            className="ml-auto inline-flex items-center justify-center rounded-md p-1 text-ink-muted hover:bg-surface hover:text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2"
           >
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               {expanded ? (
@@ -96,7 +96,7 @@ export function KanbanCard({
 
       {/* Expandable detail */}
       {showDetail && expanded ? (
-        <div className="border-t border-hairline px-4 py-3">
+        <div className="border-t border-border px-3 py-2.5">
           <div className="grid grid-cols-2 gap-x-4 gap-y-1 text-xs">
             {listing.plate ? (
               <>

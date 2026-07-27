@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { SORT_OPTIONS, type ListingQuery, type SortOption } from "@/schemas/listing-query";
 import { Button, buttonClasses } from "./Button";
-import { FormField, inputClasses } from "./FormField";
+import { inputClasses } from "./FormField";
 
 const sortLabels: Record<SortOption, string> = {
   newest: "Terbaru",
@@ -11,8 +11,6 @@ const sortLabels: Record<SortOption, string> = {
   "year-desc": "Tahun terbaru",
 };
 
-// The form is rendered twice (mobile disclosure + desktop sidebar) so it works
-// with zero client JS; idPrefix keeps input ids unique across both instances.
 function Fields({
   makes,
   current,
@@ -24,8 +22,11 @@ function Fields({
 }) {
   const id = (name: string) => `${idPrefix}${name}`;
   return (
-    <div className="space-y-4">
-      <FormField label="Cari (merek/model)" name="search" idPrefix={idPrefix}>
+    <div className="space-y-5">
+      <div>
+        <label htmlFor={id("search")} className="mb-1 block text-xs text-steel uppercase tracking-wider font-semibold">
+          Cari (merek/model)
+        </label>
         <input
           id={id("search")}
           name="search"
@@ -34,8 +35,11 @@ function Fields({
           placeholder="cth: toyota avanza"
           className={inputClasses}
         />
-      </FormField>
-      <FormField label="Merek" name="make" idPrefix={idPrefix}>
+      </div>
+      <div>
+        <label htmlFor={id("make")} className="mb-1 block text-xs text-steel uppercase tracking-wider font-semibold">
+          Merek
+        </label>
         <select id={id("make")} name="make" defaultValue={current.make ?? ""} className={inputClasses}>
           <option value="">Semua merek</option>
           {makes.map((make) => (
@@ -44,9 +48,12 @@ function Fields({
             </option>
           ))}
         </select>
-      </FormField>
+      </div>
       <div className="grid grid-cols-2 gap-4">
-        <FormField label="Tahun min" name="yearMin" idPrefix={idPrefix}>
+        <div>
+          <label htmlFor={id("yearMin")} className="mb-1 block text-xs text-steel uppercase tracking-wider font-semibold">
+            Tahun min
+          </label>
           <input
             id={id("yearMin")}
             name="yearMin"
@@ -56,8 +63,11 @@ function Fields({
             placeholder="2015"
             className={inputClasses}
           />
-        </FormField>
-        <FormField label="Tahun maks" name="yearMax" idPrefix={idPrefix}>
+        </div>
+        <div>
+          <label htmlFor={id("yearMax")} className="mb-1 block text-xs text-steel uppercase tracking-wider font-semibold">
+            Tahun maks
+          </label>
           <input
             id={id("yearMax")}
             name="yearMax"
@@ -67,9 +77,12 @@ function Fields({
             placeholder="2022"
             className={inputClasses}
           />
-        </FormField>
+        </div>
       </div>
-      <FormField label="Harga min (Rp)" name="priceMin" idPrefix={idPrefix}>
+      <div>
+        <label htmlFor={id("priceMin")} className="mb-1 block text-xs text-steel uppercase tracking-wider font-semibold">
+          Harga min (Rp)
+        </label>
         <input
           id={id("priceMin")}
           name="priceMin"
@@ -79,8 +92,11 @@ function Fields({
           placeholder="100000000"
           className={inputClasses}
         />
-      </FormField>
-      <FormField label="Harga maks (Rp)" name="priceMax" idPrefix={idPrefix}>
+      </div>
+      <div>
+        <label htmlFor={id("priceMax")} className="mb-1 block text-xs text-steel uppercase tracking-wider font-semibold">
+          Harga maks (Rp)
+        </label>
         <input
           id={id("priceMax")}
           name="priceMax"
@@ -90,8 +106,11 @@ function Fields({
           placeholder="300000000"
           className={inputClasses}
         />
-      </FormField>
-      <FormField label="KM maks" name="mileageMax" idPrefix={idPrefix}>
+      </div>
+      <div>
+        <label htmlFor={id("mileageMax")} className="mb-1 block text-xs text-steel uppercase tracking-wider font-semibold">
+          KM maks
+        </label>
         <input
           id={id("mileageMax")}
           name="mileageMax"
@@ -101,8 +120,11 @@ function Fields({
           placeholder="80000"
           className={inputClasses}
         />
-      </FormField>
-      <FormField label="Urutkan" name="sort" idPrefix={idPrefix}>
+      </div>
+      <div>
+        <label htmlFor={id("sort")} className="mb-1 block text-xs text-steel uppercase tracking-wider font-semibold">
+          Urutkan
+        </label>
         <select id={id("sort")} name="sort" defaultValue={current.sort} className={inputClasses}>
           {SORT_OPTIONS.map((option) => (
             <option key={option} value={option}>
@@ -110,7 +132,7 @@ function Fields({
             </option>
           ))}
         </select>
-      </FormField>
+      </div>
       <div className="flex items-center gap-4">
         <Button type="submit">Terapkan</Button>
         <Link href="/" className={buttonClasses("ghost")}>
@@ -124,15 +146,15 @@ function Fields({
 export function FilterControl({ makes, current }: { makes: string[]; current: ListingQuery }) {
   return (
     <>
-      <details className="rounded-md bg-white p-4 md:hidden">
-        <summary className="cursor-pointer rounded-md text-sm font-semibold text-ink focus:outline-none focus:ring-2 focus:ring-ink">
+      <details className="bg-surface p-4 md:hidden">
+        <summary className="cursor-pointer text-sm font-semibold text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-ink">
           Filter & urutkan
         </summary>
         <form method="get" action="/" className="mt-4">
           <Fields makes={makes} current={current} idPrefix="m-" />
         </form>
       </details>
-      <form method="get" action="/" className="hidden rounded-md bg-white p-4 md:block">
+      <form method="get" action="/" className="hidden bg-surface p-4 md:block">
         <p className="mb-4 text-sm font-semibold text-ink">Filter & urutkan</p>
         <Fields makes={makes} current={current} idPrefix="d-" />
       </form>

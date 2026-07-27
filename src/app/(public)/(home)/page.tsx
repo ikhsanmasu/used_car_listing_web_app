@@ -56,15 +56,15 @@ export default async function HomePage({
 
   return (
     <>
-      <div className="space-y-2">
-        <h1 className="font-display text-3xl font-extrabold tracking-tight text-ink">
+      <div className="space-y-1.5">
+        <h1 className="font-display text-4xl font-semibold italic tracking-tight text-ink">
           Daftar mobil bekas
         </h1>
-        <p className="text-xs text-ink-muted">
+        <p className="text-xs text-steel">
           Menampilkan {items.length} dari {total} mobil
         </p>
       </div>
-      <div className="md:grid md:grid-cols-[16rem_1fr] md:gap-6">
+      <div className="md:grid md:grid-cols-[18rem_1fr] md:gap-8">
         <FilterControl makes={makes} current={query} />
         <div className="mt-6 space-y-6 md:mt-0">
           {items.length === 0 ? (

@@ -88,10 +88,10 @@ export function ImageUploader({
           setIsDragging(false);
           if (e.dataTransfer.files.length > 0) addFiles(e.dataTransfer.files);
         }}
-        className={`flex cursor-pointer flex-col items-center justify-center rounded-md border-2 border-dashed p-6 transition-colors focus:outline-none focus:ring-2 focus:ring-ink ${
+        className={`flex cursor-pointer flex-col items-center justify-center rounded-md border-2 border-dashed p-6 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 ${
           isDragging
-            ? "border-ink bg-neutral"
-            : "border-hairline hover:border-ink-muted"
+            ? "border-ink bg-surface"
+            : "border-border hover:border-ink"
         }`}
       >
         <p className="text-sm text-ink-muted">
@@ -117,7 +117,7 @@ export function ImageUploader({
         <div className="grid grid-cols-3 gap-3 sm:grid-cols-4">
           {/* Existing images that aren't removed */}
           {keepImages.map((img) => (
-            <div key={img.id} className="group relative aspect-[4/3] overflow-hidden rounded-md bg-neutral">
+            <div key={img.id} className="group relative aspect-[4/3] overflow-hidden rounded-md border border-border bg-surface">
               <img
                 src={img.url}
                 alt=""
@@ -126,7 +126,7 @@ export function ImageUploader({
               <button
                 type="button"
                 onClick={() => removeExisting(img.id)}
-                className="absolute right-1 top-1 flex h-6 w-6 items-center justify-center rounded-full bg-ink/70 text-white text-xs opacity-0 transition-opacity group-hover:opacity-100 focus:opacity-100"
+                className="absolute right-1 top-1 flex h-6 w-6 items-center justify-center rounded-full bg-ink/70 text-paper text-xs opacity-0 transition-opacity group-hover:opacity-100 focus:opacity-100"
                 aria-label="Hapus gambar"
               >
                 ✕
@@ -135,7 +135,7 @@ export function ImageUploader({
           ))}
           {/* New file previews */}
           {previews.map((url, index) => (
-            <div key={url} className="group relative aspect-[4/3] overflow-hidden rounded-md bg-neutral">
+            <div key={url} className="group relative aspect-[4/3] overflow-hidden rounded-md border border-border bg-surface">
               <img
                 src={url}
                 alt=""
@@ -144,7 +144,7 @@ export function ImageUploader({
               <button
                 type="button"
                 onClick={() => removeNewFile(index)}
-                className="absolute right-1 top-1 flex h-6 w-6 items-center justify-center rounded-full bg-ink/70 text-white text-xs opacity-0 transition-opacity group-hover:opacity-100 focus:opacity-100"
+                className="absolute right-1 top-1 flex h-6 w-6 items-center justify-center rounded-full bg-ink/70 text-paper text-xs opacity-0 transition-opacity group-hover:opacity-100 focus:opacity-100"
                 aria-label="Hapus gambar"
               >
                 ✕

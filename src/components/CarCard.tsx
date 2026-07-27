@@ -53,7 +53,7 @@ export function CarCard({
   const currentImage = listing.images[imgIdx];
 
   return (
-    <article className="group overflow-hidden rounded-md bg-white focus-within:ring-2 focus-within:ring-ink">
+    <article className="group overflow-hidden bg-surface transition-colors hover:border-l-2 hover:border-clay focus-within:ring-2 focus-within:ring-ink">
       <Link
         href={`/listings/${listing.id}`}
         className="block focus:outline-none"
@@ -67,7 +67,7 @@ export function CarCard({
               className="aspect-[4/3] w-full object-cover"
             />
           ) : (
-            <div className="flex aspect-[4/3] w-full items-center justify-center bg-neutral">
+            <div className="flex aspect-[4/3] w-full items-center justify-center bg-border">
               <span className="text-sm text-ink-muted">Foto belum diunggah</span>
             </div>
           )}
@@ -78,7 +78,7 @@ export function CarCard({
               <button
                 type="button"
                 onClick={prevImage}
-                className="absolute left-2 top-1/2 -translate-y-1/2 flex h-7 w-7 items-center justify-center rounded-full bg-ink/60 text-white opacity-0 transition-opacity group-hover:opacity-100 hover:bg-ink/80"
+                className="absolute left-2 top-1/2 -translate-y-1/2 flex h-7 w-7 items-center justify-center rounded-full bg-ink/60 text-paper opacity-0 transition-opacity group-hover:opacity-100 hover:bg-ink/80"
                 aria-label="Gambar sebelumnya"
               >
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
@@ -88,7 +88,7 @@ export function CarCard({
               <button
                 type="button"
                 onClick={nextImage}
-                className="absolute right-2 top-1/2 -translate-y-1/2 flex h-7 w-7 items-center justify-center rounded-full bg-ink/60 text-white opacity-0 transition-opacity group-hover:opacity-100 hover:bg-ink/80"
+                className="absolute right-2 top-1/2 -translate-y-1/2 flex h-7 w-7 items-center justify-center rounded-full bg-ink/60 text-paper opacity-0 transition-opacity group-hover:opacity-100 hover:bg-ink/80"
                 aria-label="Gambar berikutnya"
               >
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
@@ -102,25 +102,25 @@ export function CarCard({
                   <span
                     key={i}
                     className={`block h-1.5 rounded-full transition-all ${
-                      i === imgIdx ? "w-3 bg-white" : "w-1.5 bg-white/60"
+                      i === imgIdx ? "w-3 bg-paper" : "w-1.5 bg-paper/60"
                     }`}
                   />
                 ))}
               </div>
 
               {/* Image counter */}
-              <span className="absolute bottom-2 right-2 rounded-full bg-ink/70 px-2 py-0.5 text-xs text-white">
+              <span className="absolute bottom-2 right-2 rounded-full bg-ink/70 px-2 py-0.5 text-xs text-paper">
                 {imgIdx + 1}/{imageCount}
               </span>
             </>
           ) : null}
         </div>
         <PriceTag priceIdr={listing.priceIdr} size="card" />
-        <div className="space-y-2 p-4">
-          <h3 className="text-base font-semibold text-ink group-hover:underline">
+        <div className="space-y-1.5 p-4">
+          <h3 className="font-body font-semibold text-base text-ink">
             {listing.make} {listing.model} ({listing.year})
           </h3>
-          <p className="font-data text-sm text-ink-muted">
+          <p className="font-data text-xs text-steel tracking-wider uppercase">
             {formatKm(listing.mileageKm)} · {listing.transmission} · {listing.fuelType} ·{" "}
             {listing.location}
           </p>
@@ -128,7 +128,7 @@ export function CarCard({
       </Link>
 
       {showDetail ? (
-        <div className="border-t border-hairline px-4 pb-4">
+        <div className="border-t border-border px-4 pb-4">
           <div className="flex items-center gap-2 py-2">
             <button
               type="button"
@@ -136,9 +136,9 @@ export function CarCard({
                 e.preventDefault();
                 onToggle();
               }}
-              className="flex flex-1 items-center gap-1 text-xs font-semibold text-ink-muted hover:text-ink focus:outline-none focus:ring-2 focus:ring-ink"
+              className="flex flex-1 items-center gap-1 text-xs text-steel hover:text-ink underline-offset-2 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2"
             >
-              <span className={`transition-transform ${expanded ? "rotate-90" : ""}`}>▸</span>
+              <span className={`transition-transform ${expanded ? "rotate-90" : ""}`}>&#9654;</span>
               {expanded ? "Sembunyikan detail" : "Lihat detail"}
             </button>
             <AIButton listingId={listing.id} />

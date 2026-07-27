@@ -10,14 +10,14 @@ export default async function AdminPanelLayout({ children }: { children: React.R
   if (!authed) {
     return (
       <>
-        <header className="border-b border-hairline bg-white">
+        <header className="border-b border-border bg-surface">
           <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4">
-            <span className="rounded-md px-2 py-1 font-display text-base font-bold tracking-tight text-ink">
+            <span className="rounded-md px-2 py-1 font-display font-semibold italic text-ink">
               MobilBekas.id — Admin
             </span>
             <Link
               href="/"
-              className="rounded-md px-2 py-1 text-sm text-ink-muted hover:text-ink focus:outline-none focus:ring-2 focus:ring-ink"
+              className="rounded-md px-2 py-1 text-xs text-steel uppercase tracking-wider hover:text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2"
             >
               Lihat Situs
             </Link>
@@ -30,18 +30,18 @@ export default async function AdminPanelLayout({ children }: { children: React.R
 
   return (
     <>
-      <header className="border-b border-hairline bg-white">
+      <header className="border-b border-border bg-surface">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4">
           <Link
             href="/admin"
-            className="rounded-md px-2 py-1 font-display text-base font-bold tracking-tight text-ink focus:outline-none focus:ring-2 focus:ring-ink"
+            className="rounded-md px-2 py-1 font-display font-semibold italic text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2"
           >
             MobilBekas.id — Admin
           </Link>
           <div className="flex items-center gap-4">
             <Link
               href="/"
-              className="rounded-md px-2 py-1 text-sm text-ink-muted hover:text-ink focus:outline-none focus:ring-2 focus:ring-ink"
+              className="rounded-md px-2 py-1 text-xs text-steel uppercase tracking-wider hover:text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2"
             >
               Lihat Situs
             </Link>

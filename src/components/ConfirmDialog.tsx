@@ -24,19 +24,19 @@ export function ConfirmDialog({
         type="button"
         title={title}
         onClick={() => setOpen(true)}
-        className="inline-flex items-center justify-center rounded-md p-1.5 text-sold-ink hover:bg-sold-bg focus:outline-none focus:ring-2 focus:ring-ink"
+        className="inline-flex items-center justify-center rounded-md p-1.5 text-clay hover:bg-clay-light focus:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2"
       >
         {triggerLabel}
       </button>
       {open ? (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-ink/50 p-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-ink/60 p-4">
           <div
             role="alertdialog"
             aria-label={title}
-            className="w-full max-w-sm space-y-4 rounded-md bg-white p-6 shadow-[0_8px_24px_rgba(16,19,18,0.10)]"
+            className="w-full max-w-sm space-y-4 rounded-md bg-paper p-6 shadow-[0_2px_16px_rgba(28,26,24,0.12)]"
           >
-            <h2 className="font-display text-xl font-bold tracking-tight text-ink">{title}</h2>
-            <p className="text-sm text-ink-muted sm:text-base">{body}</p>
+            <h2 className="font-display text-xl font-semibold text-ink">{title}</h2>
+            <p className="text-sm text-ink-muted">{body}</p>
             <div className="flex justify-end gap-4">
               <Button type="button" variant="secondary" onClick={() => setOpen(false)}>
                 Batal

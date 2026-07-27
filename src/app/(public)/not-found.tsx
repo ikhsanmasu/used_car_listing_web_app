@@ -4,8 +4,8 @@ import { buttonClasses } from "@/components/Button";
 export default function NotFound() {
   return (
     <div className="mx-auto max-w-3xl py-8">
-      <div className="space-y-4 rounded-md bg-white p-8 text-center">
-        <h2 className="font-display text-xl font-bold tracking-tight text-ink">
+      <div className="space-y-4 rounded-md bg-surface p-8 text-center">
+        <h2 className="font-display text-xl font-semibold italic text-ink">
           Listing tidak ditemukan atau belum dipublikasikan.
         </h2>
         <p className="text-sm text-ink-muted sm:text-base">

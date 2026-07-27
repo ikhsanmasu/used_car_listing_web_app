@@ -1,18 +1,44 @@
 @import "tailwindcss";
 
+/* ── Design tokens v3 "Warm Industrial Editorial" ── */
 @theme {
-  --font-display: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
-  --font-body: var(--font-instrument), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-newsreader), ui-serif, Georgia, serif;
+  --font-body: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
   --font-data: var(--font-plex-mono), ui-monospace, monospace;
 
-  --color-ink: #101312;
-  --color-ink-muted: #4f5551;
-  --color-hairline: #dde0dc;
-  --color-paper: #f2f3f0;
-  --color-neutral: #edefec;
-  --color-signal: #f5b700;
-  --color-published-bg: #e4f0e7;
-  --color-published-ink: #1b6b3a;
-  --color-sold-bg: #f3e3e0;
-  --color-sold-ink: #8a2b1f;
+  --color-ink: #1c1a18;
+  --color-ink-muted: #6b6560;
+  --color-paper: #fbf8f4;
+  --color-surface: #f3efea;
+  --color-border: #e0dbd4;
+  --color-clay: #d45d3c;
+  --color-clay-light: #fdf0eb;
+  --color-pine: #2d5a4b;
+  --color-pine-light: #e8f3ef;
+  --color-steel: #8b7e74;
+
+  --radius-md: 0.25rem;
+  --radius-full: 9999px;
+}
+
+/* ── Base ── */
+html {
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+body {
+  font-family: var(--font-body);
+}
+
+/* ── Focus ring ── */
+*:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+}
+
+/* ── Selection ── */
+::selection {
+  background: var(--color-clay-light);
+  color: var(--color-ink);
 }

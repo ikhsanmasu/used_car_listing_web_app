@@ -1,5 +1,5 @@
 export const inputClasses =
-  "w-full rounded-md border border-hairline bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-ink";
+  "w-full border-b-2 border-border bg-transparent px-0 py-2 text-sm transition-colors focus:border-ink focus:outline-none placeholder:text-steel";
 
 export function FormField({
   label,
@@ -21,10 +21,10 @@ export function FormField({
     <div>
       <label htmlFor={id} className="mb-2 block text-sm font-semibold text-ink">
         {label}
-        {required ? <span className="ml-0.5 text-xs text-sold-ink">*</span> : null}
+        {required ? <span className="ml-0.5 text-xs text-clay">*</span> : null}
       </label>
       {children}
-      {error ? <p className="mt-2 text-xs text-sold-ink">{error}</p> : null}
+      {error ? <p className="mt-2 text-xs text-clay">{error}</p> : null}
     </div>
   );
 }

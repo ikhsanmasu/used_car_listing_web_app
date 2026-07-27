@@ -24,23 +24,23 @@ export function QuickCreateModal({
         type="button"
         onClick={() => setOpen(true)}
         title="Tambah listing"
-        className="ml-auto inline-flex h-5 w-5 items-center justify-center rounded-full bg-white text-xs font-bold text-ink-muted ring-1 ring-hairline hover:bg-ink hover:text-white transition-colors"
+        className="ml-auto inline-flex h-5 w-5 items-center justify-center rounded-full bg-paper text-xs font-bold text-ink-muted border border-border hover:bg-ink hover:text-paper transition-colors"
       >
         +
       </button>
 
       {/* Modal */}
       {open ? (
-        <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto pt-[10vh] bg-ink/50 p-4">
-          <div className="w-full max-w-lg space-y-4 rounded-md bg-white p-6 shadow-[0_8px_24px_rgba(16,19,18,0.10)]">
+        <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto pt-[10vh] bg-ink/60 p-4">
+          <div className="w-full max-w-lg space-y-4 rounded-md bg-paper p-6 shadow-[0_8px_24px_rgba(28,26,24,0.15)]">
             <div className="flex items-center justify-between">
-              <h2 className="font-display text-xl font-bold tracking-tight text-ink">
+              <h2 className="font-display text-xl italic text-ink">
                 Tambah Listing
               </h2>
               <button
                 type="button"
                 onClick={() => setOpen(false)}
-                className="rounded-md p-1 text-ink-muted hover:text-ink focus:outline-none focus:ring-2 focus:ring-ink"
+                className="rounded-md p-1 text-ink-muted hover:text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2"
               >
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M18 6L6 18M6 6l12 12" />
@@ -50,7 +50,7 @@ export function QuickCreateModal({
 
             <form action={formAction} className="space-y-3">
               {state.error ? (
-                <p role="alert" className="rounded-md bg-sold-bg p-3 text-sm text-sold-ink">
+                <p role="alert" className="rounded-md bg-clay-light p-3 text-sm text-clay">
                   {state.error}
                 </p>
               ) : null}

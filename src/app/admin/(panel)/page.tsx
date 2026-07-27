@@ -21,6 +21,11 @@ export default async function AdminPage({
     SOLD: listings.filter((l) => l.status === "SOLD"),
   };
 
+  const total = listings.length;
+  const draftCount = columns.DRAFT.length;
+  const publishedCount = columns.PUBLISHED.length;
+  const soldCount = columns.SOLD.length;
+
   // Pre-render actions for each listing on the server so KanbanCard (client)
   // never imports server-only modules. ReactNode is RSC-serializable.
   const actionsMap = new Map(
@@ -48,20 +53,40 @@ export default async function AdminPage({
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between gap-4">
-        <h1 className="font-display text-3xl font-extrabold tracking-tight text-ink">
+        <h1 className="font-display text-3xl font-semibold italic text-ink">
           Kelola Listing
         </h1>
       </div>
 
       {errorMessage ? (
-        <p role="alert" className="rounded-md bg-sold-bg p-4 text-sm text-sold-ink">
+        <p role="alert" className="rounded-md bg-clay-light p-4 text-sm text-clay">
           {errorMessage}
         </p>
       ) : null}
 
+      {/* Stats bar */}
+      <div className="flex gap-8">
+        <div>
+          <span className="font-data text-2xl text-ink">{total}</span>
+          <span className="block text-xs text-steel">Total</span>
+        </div>
+        <div>
+          <span className="font-data text-2xl text-ink">{draftCount}</span>
+          <span className="block text-xs text-steel">Draft</span>
+        </div>
+        <div>
+          <span className="font-data text-2xl text-ink">{publishedCount}</span>
+          <span className="block text-xs text-steel">Tayang</span>
+        </div>
+        <div>
+          <span className="font-data text-2xl text-ink">{soldCount}</span>
+          <span className="block text-xs text-steel">Terjual</span>
+        </div>
+      </div>
+
       {listings.length === 0 ? (
-        <div className="rounded-md bg-white p-8 text-center">
-          <h2 className="font-display text-xl font-bold tracking-tight text-ink">
+        <div className="rounded-md bg-surface p-8 text-center">
+          <h2 className="font-display text-xl font-semibold italic text-ink">
             Belum ada iklan.
           </h2>
           <p className="mt-2 text-sm text-ink-muted">

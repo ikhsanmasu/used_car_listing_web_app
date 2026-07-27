@@ -9,8 +9,8 @@ export default async function AdminLoginPage() {
 
   return (
     <main className="mx-auto max-w-sm px-4 pt-24">
-      <div className="space-y-4 rounded-md bg-white p-6">
-        <h1 className="font-display text-3xl font-extrabold tracking-tight text-ink">
+      <div className="space-y-4 rounded-md bg-paper p-6">
+        <h1 className="font-display text-3xl font-semibold italic text-ink">
           Masuk Admin
         </h1>
         <LoginForm />
