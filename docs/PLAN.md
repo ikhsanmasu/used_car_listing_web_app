@@ -30,9 +30,9 @@ Tasks tagged **[HUMAN]** are executed by the human — installs, scaffolding, an
 
 ## Phase 2 — Public site
 
-- [ ] 2.0 **[ui-designer]** Fill every TODO in `docs/design/DESIGN.md` — tokens, typography, component inventory, page layouts, UX states matrix with real copy. No application code.
+- [x] 2.0 **[ui-designer]** Fill every TODO in `docs/design/DESIGN.md` — tokens, typography, component inventory, page layouts, UX states matrix with real copy. No application code.
       Verify: no TODO markers remain; badge colors defined for all 3 statuses (AA contrast); every page has loading/empty/error copy.
-- [ ] 2.1 `/` grid + `ListingCard` + placeholder block + Rp/km formatting; PUBLISHED only (via 1.3 helpers).
+- [x] 2.1 `/` grid + `ListingCard` + placeholder block + Rp/km formatting; PUBLISHED only (via 1.3 helpers).
       Verify: `npm run build` passes; against the prod server: a seeded PUBLISHED make appears in `/`'s HTML; a seeded DRAFT's model does not.
 - [ ] 2.2 Search + `FilterBar` + `SortSelect` bound to URL params per SPEC §4 (any control change drops `page`).
       Verify: curl combos (`?search=…`, `?make=…&priceMax=…`, `?sort=price-asc`) narrow/order results as expected (grep presence/absence markers); `/?page=abc&sort=haxx` still returns 200.

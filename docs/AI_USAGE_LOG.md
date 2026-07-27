@@ -20,6 +20,22 @@ This log is the raw material for the graded write-up, which explicitly asks: *wh
 
 ## Entries
 
+### 2.1 — public grid page
+- Tool: Claude Code (Kimi K3)
+- Asked: `/` grid with ListingCard per DESIGN.md, PUBLISHED only, Rp/km formatting.
+- Accepted as-is: build shows `/` as ƒ (dynamic) — `export const dynamic = "force-dynamic"` prevents Next from baking build-time seed data into a static page (stale-after-admin-edit trap).
+- Changed: removed CNA starter assets (page, 5 default SVGs) — scaffold cleanup; disabled `@next/next/no-img-element` in ESLint with a written justification (plain `<img>` is a pinned DESIGN decision).
+- Rejected: nothing.
+- Notes: QA self-check almost produced a false FAIL — grepped for the 155jt Avanza which sorts to page 2 (oldest seed); page 1 correctly shows the 12 newest ("Menampilkan 12 dari 14 mobil"). Verification markers must account for sort order; recorded for the write-up.
+
+### 2.0 — design contract (DESIGN.md)
+- Tool: Claude Code (Kimi K3) acting as ui-designer
+- Asked: fill every TODO in DESIGN.md — tokens, typography, components, layouts, states matrix, a11y.
+- Accepted as-is: stock-Tailwind-only constraint held (no config extensions); Indonesian UI copy throughout (product is a local marketplace); SOLD uses red badge, PUBLISHED green, DRAFT slate (AA on white).
+- Changed: Pagination contract takes a `buildHref` function so param preservation lives server-side, not in the component.
+- Rejected: backdrop-click-to-close on ConfirmDialog (accidental-dismiss risk for a destructive action — Batal is the explicit path); auto-submit filters on change (a plain GET form is more robust and needs zero client JS).
+- Notes: —
+
 ### 1.4 — listing form schema + formatters
 - Tool: Claude Code (Kimi K3)
 - Asked: `listingFormSchema` per SPEC §2 invariants; `formatIdr`/`formatKm`; boundary tests.
