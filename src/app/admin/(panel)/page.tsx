@@ -4,10 +4,19 @@ import { formatDateTime, formatIdr } from "@/lib/format";
 import { StatusBadge } from "@/components/StatusBadge";
 import { EmptyState } from "@/components/EmptyState";
 import { buttonClasses } from "@/components/Button";
+import { ConfirmDialog } from "@/components/ConfirmDialog";
+import { deleteListingAction } from "./actions";
+import { TransitionButtons } from "./transition-buttons";
 
 export const dynamic = "force-dynamic";
 
-export default async function AdminPage() {
+export default async function AdminPage({
+  searchParams,
+}: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
+  const { error } = await searchParams;
+  const errorMessage = typeof error === "string" ? error : undefined;
   const listings = await getAdminListings();
 
   return (
@@ -18,6 +27,11 @@ export default async function AdminPage() {
           + Tambah Listing
         </Link>
       </div>
+      {errorMessage ? (
+        <p role="alert" className="rounded-md border border-red-300 bg-red-50 p-4 text-sm text-red-800">
+          {errorMessage}
+        </p>
+      ) : null}
       {listings.length === 0 ? (
         <EmptyState
           title="Belum ada listing."
@@ -64,13 +78,21 @@ export default async function AdminPage() {
                     {formatDateTime(listing.updatedAt)}
                   </td>
                   <td className="border-t border-slate-200 p-4">
-                    <div className="flex gap-2">
+                    <div className="flex flex-wrap gap-2">
                       <Link
                         href={`/admin/listings/${listing.id}/edit`}
                         className={buttonClasses("secondary")}
                       >
                         Ubah
                       </Link>
+                      <TransitionButtons id={listing.id} status={listing.status} />
+                      <ConfirmDialog
+                        triggerLabel="Hapus"
+                        title="Hapus listing ini?"
+                        body={`${listing.make} ${listing.model} (${listing.year}) akan dihapus permanen. Tindakan ini tidak bisa dibatalkan.`}
+                        confirmLabel="Ya, hapus"
+                        action={deleteListingAction.bind(null, listing.id)}
+                      />
                     </div>
                   </td>
                 </tr>

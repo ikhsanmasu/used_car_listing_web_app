@@ -20,6 +20,30 @@ This log is the raw material for the graded write-up, which explicitly asks: *wh
 
 ## Entries
 
+### 3.5 — lifecycle transitions (conditional update)
+- Tool: Claude Code (Kimi K3)
+- Asked: transition buttons driven by canTransition + action with requireAdmin, re-read, conditional updateMany.
+- Accepted as-is: smoke drives the full roundtrip — DRAFT seed gets "Tayangkan" → 303 → visible on the public site → "Tarik ke Draft" → 303 → gone again; SOLD row offers no transition forms. Only valid next states render, per row.
+- Changed: action failures redirect to `/admin?error=…` with a banner instead of returning silently-ignored results — plain `<form action>` without useActionState drops the return value, and a swallowed error is worse than a query param.
+- Rejected: nothing.
+- Notes: —
+
+### 3.4 — edit + delete with confirmation
+- Tool: Claude Code (Kimi K3)
+- Asked: edit reusing ListingForm; delete behind ConfirmDialog.
+- Accepted as-is: edit is fully e2e-tested in smoke (drive SSR form of the created row, change price, assert 123.000.000 in table).
+- Changed: nothing in code.
+- Rejected: nothing.
+- Notes: HONEST GAP — the delete ConfirmDialog renders its form only after client-side state opens it, so curl/smoke cannot reach the action; delete is verified manually at the phase gate. Its action shares the guarded/typed pattern that smoke proves for transitions.
+
+### 3.3 — create listing + shared form
+- Tool: Claude Code (Kimi K3)
+- Asked: create action (requireAdmin → Zod → insert DRAFT) + ListingForm with inline errors + pending state.
+- Accepted as-is: one form component serves create + edit (bind id for update).
+- Changed: smoke bug, not app bug — mutation POSTs initially went without the session cookie (307s); unauthenticated test redesigned to replay a captured action id without a cookie, which is exactly the action-level guard scenario SPEC wanted proven.
+- Rejected: nothing.
+- Notes: invalid create (year 1980) → "Tahun minimal 1990" inline, nothing persisted; valid create → 303 → row in table; smoke cleans up its own rows (idempotent runs).
+
 ### 3.2 — admin table
 - Tool: Claude Code (Kimi K3)
 - Asked: `/admin` table of all statuses, updatedAt desc, badges, actions column.

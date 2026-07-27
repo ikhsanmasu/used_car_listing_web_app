@@ -99,13 +99,15 @@ try {
       .replace(/&lt;/g, "<")
       .replace(/&gt;/g, ">")
       .replace(/&amp;/g, "&");
-  const hiddenInputs = [...loginHtml.matchAll(/<input[^>]*type="hidden"[^>]*>/g)]
-    .map((match) => {
-      const name = match[0].match(/name="([^"]+)"/)?.[1];
-      const value = decodeAttr(match[0].match(/value="([^"]*)"/)?.[1] ?? "");
-      return name ? [name, value] : null;
-    })
-    .filter(Boolean);
+  const hiddenFrom = (html) =>
+    [...html.matchAll(/<input[^>]*type="hidden"[^>]*>/g)]
+      .map((match) => {
+        const name = match[0].match(/name="([^"]+)"/)?.[1];
+        const value = decodeAttr(match[0].match(/value="([^"]*)"/)?.[1] ?? "");
+        return name ? [name, value] : null;
+      })
+      .filter(Boolean);
+  const hiddenInputs = hiddenFrom(loginHtml);
   function loginFormData(password) {
     const data = new FormData();
     for (const [name, value] of hiddenInputs) data.append(name, value);
@@ -139,6 +141,119 @@ try {
       status: 404,
       init: { headers: { cookie: cookieHeader } },
     });
+
+    // --- mutations (create, invalid create, transition roundtrip) ---
+    // PE form driver: pull the hidden $ACTION_* fields out of an SSR form and
+    // repost them, like a browser with JS disabled.
+    // Finds the <form> containing `marker` that sits after the `after` text
+    // (used to pin the form to a specific table row).
+    function formAfter(html, after, marker) {
+      const rowIndex = html.indexOf(after);
+      const markerIndex = html.indexOf(marker, rowIndex);
+      const start = html.lastIndexOf("<form", markerIndex);
+      const end = html.indexOf("</form>", markerIndex);
+      if (rowIndex < 0 || markerIndex < 0 || start < 0 || end < 0) return null;
+      return html.slice(start, end);
+    }
+    const postForm = async (path, formHtml, fields = {}, cookie) => {
+      const data = new FormData();
+      for (const [name, value] of hiddenFrom(formHtml)) data.append(name, value);
+      for (const [name, value] of Object.entries(fields)) data.append(name, value);
+      return fetch(`${BASE}${path}`, {
+        method: "POST",
+        body: data,
+        redirect: "manual",
+        headers: cookie ? { cookie } : {},
+      });
+    };
+
+    const authedGet = async (path) => {
+      const res = await fetch(`${BASE}${path}`, { headers: { cookie: cookieHeader } });
+      return res.text();
+    };
+
+    // unauthenticated create attempt (action id replayed without a session)
+    // → typed auth error from the action-level guard, nothing persisted
+    const newPage = await authedGet("/admin/listings/new");
+    const anonCreate = await postForm("/admin/listings/new", newPage, {
+      make: "SmokeTest", model: "Anon", year: "2020", mileageKm: "10000",
+      priceIdr: "120000000", description: "should not persist",
+    });
+    const anonBody = await anonCreate.text();
+    if (!anonBody.includes("Sesi berakhir")) {
+      failures.push(`unauthenticated create: expected auth error, got status ${anonCreate.status}`);
+    }
+
+    // invalid create → inline Zod error, nothing persisted
+    const badCreate = await postForm("/admin/listings/new", newPage, {
+      make: "SmokeTest", model: "Bad Year", year: "1980", mileageKm: "10000",
+      priceIdr: "120000000", description: "invalid year must be rejected",
+    }, cookieHeader);
+    if (!(await badCreate.text()).includes("Tahun minimal 1990")) {
+      failures.push("invalid create: expected 'Tahun minimal 1990' inline error");
+    }
+
+    // valid create → 303, lands as DRAFT in the table
+    const goodCreate = await postForm("/admin/listings/new", newPage, {
+      make: "SmokeTest", model: "Check", year: "2020", mileageKm: "10000",
+      priceIdr: "120000000", description: "temporary row created by smoke.mjs",
+    }, cookieHeader);
+    if (goodCreate.status !== 303) failures.push(`valid create: status ${goodCreate.status}, expected 303`);
+    const tableAfterCreate = await authedGet("/admin");
+    if (!tableAfterCreate.includes("SmokeTest")) failures.push("valid create: new row missing in /admin");
+
+    // edit: drive the SSR form of the just-created row, change the price
+    const created = await db.listing.findFirst({ where: { make: "SmokeTest" } });
+    if (!created) {
+      failures.push("edit: smoke-created row not found in DB");
+    } else {
+      const editPage = await authedGet(`/admin/listings/${created.id}/edit`);
+      if (!editPage.includes("Ubah Listing") || !editPage.includes(created.model)) {
+        failures.push("edit: form did not render with current values");
+      }
+      const edited = await postForm(`/admin/listings/${created.id}/edit`, editPage, {
+        make: "SmokeTest", model: "Check", year: "2020", mileageKm: "10000",
+        priceIdr: "123000000", description: "temporary row created by smoke.mjs",
+      }, cookieHeader);
+      if (edited.status !== 303) failures.push(`edit: status ${edited.status}, expected 303`);
+      const tableAfterEdit = await authedGet("/admin");
+      if (!tableAfterEdit.includes("123.000.000")) failures.push("edit: new price not visible in table");
+    }
+
+    // transition roundtrip on the DRAFT seed: DRAFT -> PUBLISHED -> DRAFT
+    const table1 = await authedGet("/admin");
+    const publishForm = formAfter(table1, draft.model, "Tayangkan");
+    if (!publishForm) {
+      failures.push("transition: no 'Tayangkan' form on the DRAFT row");
+    } else {
+      const pub = await postForm("/admin", publishForm, {}, cookieHeader);
+      if (pub.status !== 303) failures.push(`publish: status ${pub.status}, expected 303`);
+      const publicAfterPublish = await (await fetch(BASE)).text();
+      if (!publicAfterPublish.includes(draft.model)) {
+        failures.push("publish: listing did not appear on public site");
+      }
+      const table2 = await authedGet("/admin");
+      const unpublishForm = formAfter(table2, draft.model, "Tarik ke Draft");
+      if (!unpublishForm) {
+        failures.push("transition: no 'Tarik ke Draft' form after publish");
+      } else {
+        const unpub = await postForm("/admin", unpublishForm, {}, cookieHeader);
+        if (unpub.status !== 303) failures.push(`unpublish: status ${unpub.status}, expected 303`);
+        const publicAfterUnpublish = await (await fetch(BASE)).text();
+        if (publicAfterUnpublish.includes(draft.model)) {
+          failures.push("unpublish: listing still visible on public site");
+        }
+      }
+    }
+
+    // SOLD row must offer no transition forms
+    const table3 = await authedGet("/admin");
+    if (formAfter(table3, sold.model, "Tandai Terjual") || formAfter(table3, sold.model, "Tarik ke Draft")) {
+      failures.push("SOLD row unexpectedly offers a transition");
+    }
+
+    // cleanup: remove smoke-created rows so runs stay idempotent
+    await db.listing.deleteMany({ where: { make: "SmokeTest" } });
   }
 } catch (error) {
   failures.push(error.message);

@@ -47,11 +47,11 @@ Tasks tagged **[HUMAN]** are executed by the human — installs, scaffolding, an
       Verify: tests green; curl: `GET /admin` → redirect to `/admin/login`; wrong password → generic error copy; right password → `Set-Cookie`; authed `GET /admin` → 200.
 - [x] 3.2 `/admin` table: all statuses, `updatedAt` desc, status badges, actions column.
       Verify: authed curl shows a seeded DRAFT row.
-- [ ] 3.3 Create: server action (`requireAdmin` → parse `listingFormSchema` → insert as DRAFT, typed `{ ok, error }`) + shared `ListingForm` + inline field errors + pending state.
+- [x] 3.3 Create: server action (`requireAdmin` → parse `listingFormSchema` → insert as DRAFT, typed `{ ok, error }`) + shared `ListingForm` + inline field errors + pending state.
       Verify: invalid payload → inline errors, DB row count unchanged; valid → new DRAFT appears in the table.
-- [ ] 3.4 Edit (reuses `ListingForm`) + delete behind `ConfirmDialog`.
+- [x] 3.4 Edit (reuses `ListingForm`) + delete behind `ConfirmDialog`.
       Verify: edit persists across reload; delete removes; an unauthenticated action call returns the typed auth error.
-- [ ] 3.5 Transition buttons driven by `canTransition` + `transitionListing` action (`requireAdmin`, re-read status, `canTransition` check, conditional `updateMany` per SPEC §3).
+- [x] 3.5 Transition buttons driven by `canTransition` + `transitionListing` action (`requireAdmin`, re-read status, `canTransition` check, conditional `updateMany` per SPEC §3).
       Verify: UI shows only valid buttons per status (DRAFT→Publish; PUBLISHED→Mark sold + Unpublish; SOLD→none); a forged invalid transition → typed error and status unchanged.
 
 ## Phase 4 — Hardening & polish
