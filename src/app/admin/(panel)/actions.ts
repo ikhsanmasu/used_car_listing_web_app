@@ -2,6 +2,8 @@
 
 import { redirect } from "next/navigation";
 import { ListingStatus } from "@prisma/client";
+import { writeFile } from "node:fs/promises";
+import path from "node:path";
 import { isAdmin } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { canTransition } from "@/lib/listings";
@@ -11,6 +13,10 @@ export type FormState = {
   error?: string;
   fieldErrors?: Partial<Record<string, string[]>>;
 };
+
+const UPLOAD_DIR = path.join(process.cwd(), "public", "uploads", "listings");
+const MAX_FILE_SIZE = 5 * 1024 * 1024; // 5MB
+const ALLOWED_TYPES = ["image/jpeg", "image/png", "image/webp"];
 
 function toFieldErrors(issues: { path: PropertyKey[]; message: string }[]): FormState {
   const fieldErrors: Record<string, string[]> = {};
@@ -25,11 +31,63 @@ function fail(message: string): never {
   redirect(`/admin?error=${encodeURIComponent(message)}`);
 }
 
+/* Extract text-only fields from FormData (skip File entries) so Zod can parse them. */
+function extractTextFields(formData: FormData): Record<string, string> {
+  const entries: Record<string, string> = {};
+  for (const [key, value] of formData) {
+    if (typeof value === "string") entries[key] = value;
+  }
+  return entries;
+}
+
+async function saveImages(files: File[]): Promise<string[]> {
+  const urls: string[] = [];
+  // Ensure upload directory exists (fs.mkdir is sync for simplicity at boot-time;
+  // the directory is created during seed/setup, but we guard here too).
+  const { mkdir } = await import("node:fs/promises");
+  await mkdir(UPLOAD_DIR, { recursive: true });
+
+  for (const file of files) {
+    if (file.size === 0) continue;
+    if (file.size > MAX_FILE_SIZE) throw new Error(`File "${file.name}" melebihi batas 5MB.`);
+    if (!ALLOWED_TYPES.includes(file.type)) {
+      throw new Error(`File "${file.name}" bukan gambar yang didukung (JPEG, PNG, WebP).`);
+    }
+    const ext = path.extname(file.name) || ".jpg";
+    const filename = `${crypto.randomUUID()}${ext}`;
+    const buffer = Buffer.from(await file.arrayBuffer());
+    await writeFile(path.join(UPLOAD_DIR, filename), buffer);
+    urls.push(`/uploads/listings/${filename}`);
+  }
+  return urls;
+}
+
 export async function createListingAction(_prev: FormState, formData: FormData): Promise<FormState> {
   if (!(await isAdmin())) return { error: "Sesi berakhir. Silakan login ulang." };
-  const parsed = listingFormSchema.safeParse(Object.fromEntries(formData));
+
+  const parsed = listingFormSchema.safeParse(extractTextFields(formData));
   if (!parsed.success) return toFieldErrors(parsed.error.issues);
-  await db.listing.create({ data: { ...parsed.data, status: "DRAFT" } });
+
+  let imageUrls: string[] = [];
+  try {
+    const files = formData.getAll("images").filter((v): v is File => v instanceof File && v.size > 0);
+    imageUrls = await saveImages(files);
+  } catch (err) {
+    return { error: err instanceof Error ? err.message : "Gagal menyimpan gambar." };
+  }
+
+  const listing = await db.listing.create({ data: { ...parsed.data, status: "DRAFT" } });
+
+  if (imageUrls.length > 0) {
+    await db.listingImage.createMany({
+      data: imageUrls.map((url, index) => ({
+        listingId: listing.id,
+        url,
+        order: index,
+      })),
+    });
+  }
+
   redirect("/admin");
 }
 
@@ -39,10 +97,38 @@ export async function updateListingAction(
   formData: FormData
 ): Promise<FormState> {
   if (!(await isAdmin())) return { error: "Sesi berakhir. Silakan login ulang." };
-  const parsed = listingFormSchema.safeParse(Object.fromEntries(formData));
+
+  const parsed = listingFormSchema.safeParse(extractTextFields(formData));
   if (!parsed.success) return toFieldErrors(parsed.error.issues);
+
   const result = await db.listing.updateMany({ where: { id }, data: parsed.data });
   if (result.count === 0) return { error: "Listing tidak ditemukan — mungkin sudah dihapus." };
+
+  // Handle image deletions
+  const removeIds = formData.getAll("removeImageIds").filter((v): v is string => typeof v === "string");
+  if (removeIds.length > 0) {
+    await db.listingImage.deleteMany({ where: { id: { in: removeIds }, listingId: id } });
+  }
+
+  // Handle new image uploads
+  try {
+    const files = formData.getAll("images").filter((v): v is File => v instanceof File && v.size > 0);
+    if (files.length > 0) {
+      const imageUrls = await saveImages(files);
+      // Determine next order index from remaining images
+      const currentCount = await db.listingImage.count({ where: { listingId: id } });
+      await db.listingImage.createMany({
+        data: imageUrls.map((url, index) => ({
+          listingId: id,
+          url,
+          order: currentCount + index,
+        })),
+      });
+    }
+  } catch (err) {
+    return { error: err instanceof Error ? err.message : "Gagal menyimpan gambar." };
+  }
+
   redirect("/admin");
 }
 

@@ -8,7 +8,6 @@ const valid = {
   mileageKm: "45000",
   priceIdr: "155000000",
   description: "Kondisi istimewa, servis rutin.",
-  imageUrl: "",
   transmission: "Manual",
   fuelType: "Bensin",
   location: "Jakarta Selatan",
@@ -20,7 +19,6 @@ describe("listingFormSchema", () => {
     expect(parsed.year).toBe(2019);
     expect(parsed.mileageKm).toBe(45_000);
     expect(parsed.priceIdr).toBe(155_000_000);
-    expect(parsed.imageUrl).toBeUndefined();
   });
 
   it("trims and rejects blank required strings", () => {
@@ -44,13 +42,6 @@ describe("listingFormSchema", () => {
   it("rejects negative and absurd mileage", () => {
     expect(listingFormSchema.safeParse({ ...valid, mileageKm: "-1" }).success).toBe(false);
     expect(listingFormSchema.safeParse({ ...valid, mileageKm: "2000001" }).success).toBe(false);
-  });
-
-  it("accepts http(s) and root-relative image URLs, rejects the rest", () => {
-    expect(listingFormSchema.safeParse({ ...valid, imageUrl: "https://example.com/a.jpg" }).success).toBe(true);
-    expect(listingFormSchema.safeParse({ ...valid, imageUrl: "/images/cars/a.svg" }).success).toBe(true);
-    expect(listingFormSchema.safeParse({ ...valid, imageUrl: "ftp://example.com/a.jpg" }).success).toBe(false);
-    expect(listingFormSchema.safeParse({ ...valid, imageUrl: "example.com/a.jpg" }).success).toBe(false);
   });
 
   it("rejects out-of-enum transmission/fuelType and blank location", () => {

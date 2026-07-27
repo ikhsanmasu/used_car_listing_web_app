@@ -2,14 +2,17 @@
 
 import { useActionState } from "react";
 import Link from "next/link";
-import type { Listing } from "@prisma/client";
+import type { Listing, ListingImage } from "@prisma/client";
 import { createListingAction, updateListingAction, type FormState } from "./actions";
 import { Button, buttonClasses } from "@/components/Button";
 import { FormField, inputClasses } from "@/components/FormField";
+import { ImageUploader } from "@/components/ImageUploader";
 
 const initialState: FormState = {};
 
-export function ListingForm({ listing }: { listing?: Listing }) {
+type ListingWithImages = Listing & { images: ListingImage[] };
+
+export function ListingForm({ listing }: { listing?: ListingWithImages }) {
   const action = listing ? updateListingAction.bind(null, listing.id) : createListingAction;
   const [state, formAction, pending] = useActionState(action, initialState);
   const errorFor = (name: string) => state.fieldErrors?.[name]?.[0];
@@ -116,16 +119,9 @@ export function ListingForm({ listing }: { listing?: Listing }) {
           className={inputClasses}
         />
       </FormField>
-      <FormField label="URL Gambar (opsional)" name="imageUrl" error={errorFor("imageUrl")}>
-        <input
-          id="imageUrl"
-          name="imageUrl"
-          type="text"
-          defaultValue={listing?.imageUrl ?? ""}
-          placeholder="https://… atau /images/cars/avanza.svg"
-          className={inputClasses}
-        />
-      </FormField>
+      <ImageUploader
+        existingImages={listing?.images ?? []}
+      />
       <FormField label="Deskripsi" name="description" error={errorFor("description")}>
         <textarea
           id="description"

@@ -24,12 +24,4 @@ export const listingFormSchema = z.object({
   transmission: z.enum(["Manual", "Automatic"], { message: "Pilih jenis transmisi" }),
   fuelType: z.enum(["Bensin", "Diesel", "Hybrid", "Listrik"], { message: "Pilih jenis bahan bakar" }),
   location: z.string().trim().min(1, "Lokasi wajib diisi").max(50, "Lokasi maksimal 50 karakter"),
-  imageUrl: z.preprocess(
-    (value) => (typeof value === "string" && value.trim() !== "" ? value.trim() : undefined),
-    z
-      .string()
-      .max(500, "URL gambar maksimal 500 karakter")
-      .regex(/^(https?:\/\/|\/)/, "URL gambar harus diawali http://, https://, atau /")
-      .optional()
-  ),
 });

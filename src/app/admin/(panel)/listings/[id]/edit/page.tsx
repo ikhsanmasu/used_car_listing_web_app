@@ -11,7 +11,10 @@ export default async function EditListingPage({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
-  const listing = await db.listing.findUnique({ where: { id } });
+  const listing = await db.listing.findUnique({
+    where: { id },
+    include: { images: { orderBy: { order: "asc" } } },
+  });
   if (!listing) notFound();
 
   return (

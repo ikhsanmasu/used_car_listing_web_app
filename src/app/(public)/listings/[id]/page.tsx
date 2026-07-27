@@ -5,6 +5,7 @@ import { formatKm } from "@/lib/format";
 import { PriceTag } from "@/components/PriceTag";
 import { SpecTable } from "@/components/SpecTable";
 import { StatusBadge } from "@/components/StatusBadge";
+import { ImageGallery } from "@/components/ImageGallery";
 
 export const dynamic = "force-dynamic";
 
@@ -17,6 +18,8 @@ export default async function ListingDetailPage({
   const listing = await getPublicListing(id);
   if (!listing) notFound();
 
+  const alt = `${listing.make} ${listing.model} ${listing.year}`;
+
   return (
     <div className="mx-auto max-w-3xl space-y-6">
       <Link
@@ -26,17 +29,9 @@ export default async function ListingDetailPage({
         ← Kembali ke daftar
       </Link>
       <article className="overflow-hidden rounded-md bg-white">
-        {listing.imageUrl ? (
-          <img
-            src={listing.imageUrl}
-            alt={`${listing.make} ${listing.model} ${listing.year}`}
-            className="aspect-[4/3] w-full object-cover"
-          />
-        ) : (
-          <div className="flex aspect-[4/3] w-full items-center justify-center bg-neutral">
-            <span className="text-sm text-ink-muted">Foto belum diunggah</span>
-          </div>
-        )}
+        <ImageGallery
+          images={listing.images.map((img) => ({ url: img.url, alt }))}
+        />
         <PriceTag priceIdr={listing.priceIdr} size="detail" />
         <div className="space-y-6 p-6">
           <div className="flex items-start justify-between gap-4">

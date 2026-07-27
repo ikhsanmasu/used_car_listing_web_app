@@ -249,9 +249,14 @@ try {
       }
     }
 
-    // SOLD row must offer no transition forms
+    // SOLD row must offer no transition forms — scope the check to the
+    // SOLD row's <tr> so markers from other rows don't trigger a false positive.
     const table3 = await authedGet("/admin");
-    if (formAfter(table3, sold.model, "Tandai terjual") || formAfter(table3, sold.model, "Tarik ke draft")) {
+    const soldRowIdx = table3.indexOf(sold.model);
+    const soldTrStart = soldRowIdx >= 0 ? table3.lastIndexOf("<tr", soldRowIdx) : -1;
+    const soldTrEnd = soldTrStart >= 0 ? table3.indexOf("</tr>", soldTrStart) : -1;
+    const soldRowHtml = soldTrStart >= 0 && soldTrEnd >= 0 ? table3.slice(soldTrStart, soldTrEnd) : "";
+    if (soldRowHtml.includes("Tandai terjual") || soldRowHtml.includes("Tarik ke draft")) {
       failures.push("SOLD row unexpectedly offers a transition");
     }
 

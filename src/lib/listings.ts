@@ -36,6 +36,8 @@ export function buildPublicWhere(query: ListingQuery): Prisma.ListingWhereInput 
   return { AND: and };
 }
 
+const imagesInclude = { images: { orderBy: { order: "asc" as const } } } as const;
+
 export async function getPublicListings(query: ListingQuery) {
   const where = buildPublicWhere(query);
   const total = await db.listing.count({ where });
@@ -46,12 +48,13 @@ export async function getPublicListings(query: ListingQuery) {
     orderBy: PUBLIC_SORTS[query.sort],
     skip: (page - 1) * PUBLIC_PAGE_SIZE,
     take: PUBLIC_PAGE_SIZE,
+    include: imagesInclude,
   });
   return { items, total, page, totalPages };
 }
 
 export async function getPublicListing(id: string) {
-  const listing = await db.listing.findUnique({ where: { id } });
+  const listing = await db.listing.findUnique({ where: { id }, include: imagesInclude });
   if (!listing || listing.status === "DRAFT") return null;
   return listing;
 }
@@ -67,5 +70,8 @@ export async function getPublicMakes(): Promise<string[]> {
 }
 
 export async function getAdminListings() {
-  return db.listing.findMany({ orderBy: { updatedAt: "desc" } });
+  return db.listing.findMany({
+    orderBy: { updatedAt: "desc" },
+    include: imagesInclude,
+  });
 }
