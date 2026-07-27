@@ -20,6 +20,22 @@ This log is the raw material for the graded write-up, which explicitly asks: *wh
 
 ## Entries
 
+### 2.3 — pagination + zero-results state
+- Tool: Claude Code (Kimi K3)
+- Asked: Pagination component (server-built hrefs preserving params), page clamping, distinct zero-results copy.
+- Accepted as-is: `?page=99` clamps to "Halaman 2 dari 2"; `?make=NoSuchMake` shows the zero-results EmptyState with Reset action; pagination links preserve active filters (`yearMin=1990&yearMax=2026&page=2` verified in href).
+- Changed: nothing.
+- Rejected: nothing.
+- Notes: —
+
+### 2.2 — search + filter bar + sort (URL state)
+- Tool: Claude Code (Kimi K3)
+- Asked: FilterBar as a plain GET form bound to URL params per SPEC §4; sort select; page reset on any change.
+- Accepted as-is: zero client JS — the GET form naturally drops `page` on submit (the pinned SPEC behavior) and keeps URLs shareable. Multi-term search verified over HTTP ("toyota avanza" → exactly 1 result).
+- Changed: `hasActiveFilters` distinguishes no-listings vs zero-results copy — SPEC required both states; needed a definition of "filters active" that ignores pagination.
+- Rejected: two rounds of my own QA markers before trusting results — first hit React's `<!-- -->` text-node comments breaking contiguous greps, then collided with my own SEO meta description containing "Brio"/"HR-V". Verification markers must be chosen against the WHOLE page including `<head>`; recorded for the write-up.
+- Notes: —
+
 ### 2.1 — public grid page
 - Tool: Claude Code (Kimi K3)
 - Asked: `/` grid with ListingCard per DESIGN.md, PUBLISHED only, Rp/km formatting.

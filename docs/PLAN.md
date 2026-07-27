@@ -34,9 +34,9 @@ Tasks tagged **[HUMAN]** are executed by the human — installs, scaffolding, an
       Verify: no TODO markers remain; badge colors defined for all 3 statuses (AA contrast); every page has loading/empty/error copy.
 - [x] 2.1 `/` grid + `ListingCard` + placeholder block + Rp/km formatting; PUBLISHED only (via 1.3 helpers).
       Verify: `npm run build` passes; against the prod server: a seeded PUBLISHED make appears in `/`'s HTML; a seeded DRAFT's model does not.
-- [ ] 2.2 Search + `FilterBar` + `SortSelect` bound to URL params per SPEC §4 (any control change drops `page`).
+- [x] 2.2 Search + `FilterBar` + `SortSelect` bound to URL params per SPEC §4 (any control change drops `page`).
       Verify: curl combos (`?search=…`, `?make=…&priceMax=…`, `?sort=price-asc`) narrow/order results as expected (grep presence/absence markers); `/?page=abc&sort=haxx` still returns 200.
-- [ ] 2.3 Pagination + zero-results `EmptyState`; page clamping.
+- [x] 2.3 Pagination + zero-results `EmptyState`; page clamping.
       Verify: `?page=2` renders remaining cards (≥13 PUBLISHED seeds); hand-edited `?make=NoSuchMake` shows the zero-results copy; `?page=99` clamps to the last page.
 - [ ] 2.4 `/listings/[id]`: PUBLISHED full detail; SOLD with badge; DRAFT/unknown → `not-found.tsx` 404.
       Verify: curl one of each — 200, 200 containing the badge marker, 404.
