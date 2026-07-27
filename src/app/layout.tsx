@@ -3,8 +3,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "MobilBekas.id — Jual Beli Mobil Bekas Terpercaya",
-  description:
-    "Cari mobil bekas berkualitas: Avanza, Brio, HR-V, Fortuner, dan lainnya dengan harga transparan.",
+  description: "Cari mobil bekas berkualitas dengan harga transparan dan riwayat jelas.",
 };
 
 export default function RootLayout({

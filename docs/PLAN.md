@@ -38,7 +38,7 @@ Tasks tagged **[HUMAN]** are executed by the human — installs, scaffolding, an
       Verify: curl combos (`?search=…`, `?make=…&priceMax=…`, `?sort=price-asc`) narrow/order results as expected (grep presence/absence markers); `/?page=abc&sort=haxx` still returns 200.
 - [x] 2.3 Pagination + zero-results `EmptyState`; page clamping.
       Verify: `?page=2` renders remaining cards (≥13 PUBLISHED seeds); hand-edited `?make=NoSuchMake` shows the zero-results copy; `?page=99` clamps to the last page.
-- [ ] 2.4 `/listings/[id]`: PUBLISHED full detail; SOLD with badge; DRAFT/unknown → `not-found.tsx` 404.
+- [x] 2.4 `/listings/[id]`: PUBLISHED full detail; SOLD with badge; DRAFT/unknown → `not-found.tsx` 404.
       Verify: curl one of each — 200, 200 containing the badge marker, 404.
 
 ## Phase 3 — Admin panel

@@ -20,6 +20,14 @@ This log is the raw material for the graded write-up, which explicitly asks: *wh
 
 ## Entries
 
+### 2.4 — listing detail page + 404
+- Tool: Claude Code (Kimi K3)
+- Asked: `/listings/[id]` per DESIGN — PUBLISHED detail, SOLD with badge, DRAFT/unknown → custom 404.
+- Accepted as-is: smoke test green on first run — 7 route assertions (grid, search, page clamp, published detail, SOLD badge, draft 404, fake id 404).
+- Changed: `scripts/smoke.mjs` landed early (PLAN had it at 4.1) — HTTP verification needed deterministic seeded ids from the DB, and hand-rolled curl rounds were the source of every false failure in 2.1–2.3. Also removed model names from the root meta description (it kept colliding with content markers).
+- Rejected: `generateMetadata` per listing (double DB hit for a title tag — YAGNI at this scope).
+- Notes: smoke spawns the Next binary as a direct node child — `server.kill()` is reliable on Windows, unlike killing an npm wrapper. Header comment in the file records the two marker gotchas for future maintainers.
+
 ### 2.3 — pagination + zero-results state
 - Tool: Claude Code (Kimi K3)
 - Asked: Pagination component (server-built hrefs preserving params), page clamping, distinct zero-results copy.
