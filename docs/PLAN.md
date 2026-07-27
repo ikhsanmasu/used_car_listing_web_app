@@ -43,9 +43,9 @@ Tasks tagged **[HUMAN]** are executed by the human — installs, scaffolding, an
 
 ## Phase 3 — Admin panel
 
-- [ ] 3.1 Auth: `src/lib/env.ts` (Zod, fail-fast, names the missing var), `src/lib/auth.ts` (HMAC token create/verify timing-safe, `requireAdmin()`), `/admin/login` + login/logout server actions, admin layout guard. Vitest: token roundtrip/tampered/expired; env validation throws naming the var.
+- [x] 3.1 Auth: `src/lib/env.ts` (Zod, fail-fast, names the missing var), `src/lib/auth.ts` (HMAC token create/verify timing-safe, `requireAdmin()`), `/admin/login` + login/logout server actions, admin layout guard. Vitest: token roundtrip/tampered/expired; env validation throws naming the var.
       Verify: tests green; curl: `GET /admin` → redirect to `/admin/login`; wrong password → generic error copy; right password → `Set-Cookie`; authed `GET /admin` → 200.
-- [ ] 3.2 `/admin` table: all statuses, `updatedAt` desc, status badges, actions column.
+- [x] 3.2 `/admin` table: all statuses, `updatedAt` desc, status badges, actions column.
       Verify: authed curl shows a seeded DRAFT row.
 - [ ] 3.3 Create: server action (`requireAdmin` → parse `listingFormSchema` → insert as DRAFT, typed `{ ok, error }`) + shared `ListingForm` + inline field errors + pending state.
       Verify: invalid payload → inline errors, DB row count unchanged; valid → new DRAFT appears in the table.

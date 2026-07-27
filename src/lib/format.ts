@@ -13,3 +13,12 @@ export function formatIdr(amount: number): string {
 export function formatKm(km: number): string {
   return `${numberFormatter.format(km)} km`;
 }
+
+const dateTimeFormatter = new Intl.DateTimeFormat("id-ID", {
+  dateStyle: "medium",
+  timeStyle: "short",
+});
+
+export function formatDateTime(date: Date): string {
+  return dateTimeFormatter.format(date);
+}

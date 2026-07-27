@@ -65,3 +65,7 @@ export async function getPublicMakes(): Promise<string[]> {
   });
   return rows.map((row) => row.make);
 }
+
+export async function getAdminListings() {
+  return db.listing.findMany({ orderBy: { updatedAt: "desc" } });
+}

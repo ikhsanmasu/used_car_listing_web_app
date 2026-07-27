@@ -20,6 +20,22 @@ This log is the raw material for the graded write-up, which explicitly asks: *wh
 
 ## Entries
 
+### 3.2 — admin table
+- Tool: Claude Code (Kimi K3)
+- Asked: `/admin` table of all statuses, updatedAt desc, badges, actions column.
+- Accepted as-is: smoke asserts a DRAFT seed model is visible in the authed table — the guard and the data path in one check.
+- Changed: nothing.
+- Rejected: nothing.
+- Notes: —
+
+### 3.1 — admin auth (env, HMAC session, guards)
+- Tool: Claude Code (Kimi K3)
+- Asked: env.ts fail-fast validation, HMAC session token (timing-safe), login/logout actions, layout + action guards per SPEC §5.
+- Accepted as-is: pinned design implemented as specified — no middleware, defense in depth (layout redirects, actions will check isAdmin and return typed errors).
+- Changed: smoke learned to drive server actions over plain HTTP — the SSR form's hidden `$ACTION_*` fields are HTML-attribute-escaped; reposting them undecoded 500s the action endpoint (found via reproduction, fixed by decoding entities in the script).
+- Rejected: nothing.
+- Notes: 26 unit tests green (token roundtrip/tamper/expiry/malformed, password compare, env naming). Full login flow verified end-to-end in smoke: wrong password → error copy; right password → 303 + httpOnly cookie; forged cookie → 307.
+
 ### 2.4 — listing detail page + 404
 - Tool: Claude Code (Kimi K3)
 - Asked: `/listings/[id]` per DESIGN — PUBLISHED detail, SOLD with badge, DRAFT/unknown → custom 404.
