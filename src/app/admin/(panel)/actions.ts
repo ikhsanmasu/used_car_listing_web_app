@@ -2,7 +2,7 @@
 
 import { redirect } from "next/navigation";
 import { ListingStatus } from "@prisma/client";
-import { writeFile } from "node:fs/promises";
+import { writeFile, unlink } from "node:fs/promises";
 import path from "node:path";
 import { isAdmin } from "@/lib/auth";
 import { db } from "@/lib/db";
@@ -29,6 +29,18 @@ function toFieldErrors(issues: { path: PropertyKey[]; message: string }[]): Form
 
 function fail(message: string): never {
   redirect(`/admin?error=${encodeURIComponent(message)}`);
+}
+
+/** Remove uploaded image files from disk. */
+async function removeFiles(urls: string[]) {
+  for (const url of urls) {
+    try {
+      const filePath = path.join(process.cwd(), "public", url);
+      await unlink(filePath);
+    } catch {
+      // file already gone — ok
+    }
+  }
 }
 
 /* Extract text-only fields from FormData (skip File entries) so Zod can parse them. */
@@ -104,10 +116,15 @@ export async function updateListingAction(
   const result = await db.listing.updateMany({ where: { id }, data: parsed.data });
   if (result.count === 0) return { error: "Listing tidak ditemukan — mungkin sudah dihapus." };
 
-  // Handle image deletions
+  // Handle image deletions — remove files from disk + DB
   const removeIds = formData.getAll("removeImageIds").filter((v): v is string => typeof v === "string");
   if (removeIds.length > 0) {
+    const removed = await db.listingImage.findMany({
+      where: { id: { in: removeIds }, listingId: id },
+      select: { url: true },
+    });
     await db.listingImage.deleteMany({ where: { id: { in: removeIds }, listingId: id } });
+    await removeFiles(removed.map((img) => img.url));
   }
 
   // Handle new image uploads
@@ -134,8 +151,11 @@ export async function updateListingAction(
 
 export async function deleteListingAction(id: string): Promise<void> {
   if (!(await isAdmin())) fail("Sesi berakhir. Silakan login ulang.");
+  // Fetch images before cascade delete so we can remove the files
+  const images = await db.listingImage.findMany({ where: { listingId: id }, select: { url: true } });
   const result = await db.listing.deleteMany({ where: { id } });
   if (result.count === 0) fail("Listing tidak ditemukan — mungkin sudah dihapus.");
+  await removeFiles(images.map((img) => img.url));
   redirect("/admin");
 }
 

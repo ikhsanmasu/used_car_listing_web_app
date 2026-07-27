@@ -4,7 +4,7 @@ import { useState, useCallback } from "react";
 import Link from "next/link";
 import type { Listing, ListingImage } from "@prisma/client";
 import { formatKm, formatCc, formatTax } from "@/lib/format";
-import { PriceTag } from "./PriceTag";
+import { PriceBlock } from "./PriceBlock";
 import { AIButton } from "./AIButton";
 
 type ListingWithImages = Listing & { images: ListingImage[] };
@@ -115,7 +115,7 @@ export function CarCard({
             </>
           ) : null}
         </div>
-        <PriceTag priceIdr={listing.priceIdr} size="card" />
+        <PriceBlock priceIdr={listing.priceIdr} size="card" />
         <div className="space-y-1.5 p-4">
           <h3 className="font-body font-semibold text-base text-ink">
             {listing.make} {listing.model} ({listing.year})

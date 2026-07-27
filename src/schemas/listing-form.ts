@@ -30,4 +30,10 @@ export const listingFormSchema = z.object({
   ownerCount: z.coerce.number().int().min(0).max(99).optional().default(0),
   taxMonth: z.coerce.number().int().min(0).max(12).optional().default(0),
   taxYear: z.coerce.number().int().min(0).max(2100).optional().default(0),
-});
+}).refine(
+  (data) => !(data.taxMonth > 0 && data.taxYear === 0),
+  { message: "Tahun pajak harus diisi jika bulan pajak diisi", path: ["taxYear"] }
+).refine(
+  (data) => !(data.taxYear > 0 && data.taxMonth === 0),
+  { message: "Bulan pajak harus diisi jika tahun pajak diisi", path: ["taxMonth"] }
+);

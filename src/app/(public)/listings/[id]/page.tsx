@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getPublicListing } from "@/lib/listings";
 import { formatKm, formatCc, formatTax } from "@/lib/format";
-import { PriceTag } from "@/components/PriceTag";
+import { PriceBlock } from "@/components/PriceBlock";
 import { SpecTable } from "@/components/SpecTable";
 import { StatusBadge } from "@/components/StatusBadge";
 import { ImageGallery } from "@/components/ImageGallery";
@@ -55,7 +55,7 @@ export default async function ListingDetailPage({
         <ImageGallery
           images={listing.images.map((img) => ({ url: img.url, alt }))}
         />
-        <PriceTag priceIdr={listing.priceIdr} size="detail" />
+        <PriceBlock priceIdr={listing.priceIdr} size="detail" />
         <div className="space-y-6 p-6">
           <div className="flex items-start justify-between gap-4">
             <h1 className="font-display text-3xl font-semibold italic text-ink">

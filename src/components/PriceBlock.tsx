@@ -5,7 +5,7 @@ const sizes = {
   detail: "text-4xl px-6 py-4",
 } as const;
 
-export function PriceTag({ priceIdr, size }: { priceIdr: number; size: keyof typeof sizes }) {
+export function PriceBlock({ priceIdr, size }: { priceIdr: number; size: keyof typeof sizes }) {
   return (
     <p
       className={`bg-clay text-paper font-display font-bold border-t-2 border-b-2 border-ink/10 ${sizes[size]}`}
