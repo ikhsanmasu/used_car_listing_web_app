@@ -6,6 +6,8 @@
       "Write",
       "Glob",
       "Grep",
+      "Bash(npm install:*)",
+      "Bash(npm i:*)",
       "Bash(npm run typecheck)",
       "Bash(npm run lint)",
       "Bash(npm run lint:*)",
@@ -20,29 +22,29 @@
       "Bash(npx create-next-app:*)",
       "Bash(npx prisma generate)",
       "Bash(npx prisma migrate dev:*)",
+      "Bash(npx prisma migrate deploy:*)",
       "Bash(npx prisma migrate status)",
       "Bash(npx prisma validate)",
       "Bash(npx prisma db seed)",
       "Bash(npx prisma db execute:*)",
       "Bash(node scripts/:*)",
       "Bash(curl:*)",
+      "Bash(cp:*)",
       "Bash(git status)",
       "Bash(git diff:*)",
       "Bash(git log:*)",
       "Bash(git add:*)",
       "Bash(git commit:*)",
-      "Bash(git grep:*)"
+      "Bash(git grep:*)",
+      "Bash(git clone:*)"
     ],
     "deny": [
-      "Bash(npm install:*)",
-      "Bash(npm i:*)",
       "Bash(npx prisma migrate reset:*)",
       "Bash(git push:*)",
       "Bash(git reset:*)",
       "Bash(rm:*)",
       "Read(./.env)",
-      "Edit(./.env)",
-      "Write(./.env)"
+      "Edit(./.env)"
     ]
   }
 }

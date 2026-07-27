@@ -10,11 +10,11 @@ Tasks tagged **[HUMAN]** are executed by the human — installs, scaffolding, an
       `npx create-next-app@15 . --typescript --tailwind --eslint --app --src-dir --import-alias "@/*" --use-npm --turbopack`
       Then move prep files in from the staging folder (`CLAUDE.md`, `AGENTS.md`, `docs/`, `.claude/`). Commit.
       Verify: `npm run dev` serves the starter page.
-- [ ] 0.2 **[HUMAN]** deps + env, then agent-owned config:
+- [x] 0.2 **[HUMAN]** deps + env, then agent-owned config:
       `npm i prisma @prisma/client zod` and `npm i -D vitest`; `cp .env.example .env` with `DATABASE_URL="file:./dev.db"` + a real `ADMIN_PASSWORD`.
       Agent part: `typecheck` (`tsc --noEmit`) + `test` (`vitest run`) scripts; `vitest.config.ts` (node env, `@` → `./src` alias, no extra deps); confirm TS `strict`; `.gitignore` += `.env`, `prisma/dev.db`; write `.env.example`.
       Verify: `npm run typecheck && npm run lint && npm run test && npm run build` all exit 0 ("no tests found" acceptable until 1.2).
-- [ ] 0.3 `prisma/schema.prisma` per SPEC §2 + `src/lib/db.ts` (client singleton) + first migration.
+- [x] 0.3 `prisma/schema.prisma` per SPEC §2 + `src/lib/db.ts` (client singleton) + first migration.
       Verify: `npx prisma migrate dev` applies; `npx prisma migrate status` reports up to date.
 
 ## Phase 1 — Data layer

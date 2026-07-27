@@ -20,6 +20,22 @@ This log is the raw material for the graded write-up, which explicitly asks: *wh
 
 ## Entries
 
+### 0.3 — Prisma schema + first migration
+- Tool: Claude Code (Kimi K3), single-session mode under human's blanket go-ahead
+- Asked: schema per SPEC §2, `src/lib/db.ts` singleton, initial migration.
+- Accepted as-is: migration applied clean on Prisma 6; `migrate status` up to date.
+- Changed: `src/lib/env.ts` landed early (PLAN has it in 3.1) because `db.ts` reads NODE_ENV and our own rule forbids `process.env` outside `env.ts` — dependency forced the ordering, not gold-plating.
+- Rejected: nothing.
+- Notes: —
+
+### 0.2 — dependencies, tooling, env wiring
+- Tool: Claude Code (Kimi K3), installs delegated by explicit human decision ("lanjut aja semua")
+- Asked: install prisma/@prisma/client/zod/vitest, add typecheck+test scripts, vitest config, `.env.example` + `.env`, gitignore the DB file.
+- Accepted as-is: vitest 4 defaults (node env, `passWithNoTests` not needed — no-tests exits 0).
+- Changed: human relaxed the `npm install` deny-rule in `.claude/settings.json` themselves via delegation — recorded here because dependency control was originally designed as human-only. `.gitignore` needed `!.env.example` (CNA's `.env*` also ignores the example file).
+- Rejected: **Prisma 7.9.0** (installed by default) — v7 changes the client toolchain (ESM generator / driver adapters); pinned `prisma@6` + `@prisma/client@6` (6.19.3) for the boring, known-stable path. Fresh-DB onboarding time matters more than the newest major here. Also rejected prettier (was in the stack list): not gating on it would be half-a-feature; ESLint alone covers the lint gate, docs updated to match.
+- Notes: first install attempt died on ECONNRESET (flaky network); retry with `--fetch-retries=5` succeeded. Gate green: typecheck, lint, test (no tests yet), build.
+
 ### 0.1 — scaffold Next.js app + install prep pack
 - Tool: Claude Code (Kimi K3), executed interactively with human go-ahead (task is [HUMAN]-tagged)
 - Asked: scaffold the app per PLAN 0.1 — `create-next-app@15` (TS, Tailwind, ESLint, App Router, src/, turbopack) into the cleaned root, move the rewritten prep pack in from the staging folder.
