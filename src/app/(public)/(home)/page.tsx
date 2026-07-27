@@ -1,6 +1,6 @@
 import { getPublicListings, getPublicMakes } from "@/lib/listings";
 import { listingQuerySchema, type ListingQuery } from "@/schemas/listing-query";
-import { CarCard } from "@/components/CarCard";
+import { CarCardList } from "@/components/CarCardList";
 import { StateBlock } from "@/components/StateBlock";
 import { FilterControl } from "@/components/FilterControl";
 import { Pagination } from "@/components/Pagination";
@@ -79,11 +79,7 @@ export default async function HomePage({
               <StateBlock title="Belum ada mobil yang dijual saat ini." />
             )
           ) : (
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {items.map((listing) => (
-                <CarCard key={listing.id} listing={listing} />
-              ))}
-            </div>
+            <CarCardList items={items} />
           )}
           <Pagination page={page} totalPages={totalPages} buildHref={buildPageHref(query)} />
         </div>

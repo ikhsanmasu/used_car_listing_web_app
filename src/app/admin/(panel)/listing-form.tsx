@@ -119,6 +119,76 @@ export function ListingForm({ listing }: { listing?: ListingWithImages }) {
           className={inputClasses}
         />
       </FormField>
+      <FormField label="Plat nomor" name="plate" error={errorFor("plate")}>
+        <input
+          id="plate"
+          name="plate"
+          type="text"
+          defaultValue={listing?.plate ?? ""}
+          placeholder="B 1234 XYZ"
+          className={inputClasses}
+        />
+      </FormField>
+      <FormField label="Warna" name="color" error={errorFor("color")}>
+        <input
+          id="color"
+          name="color"
+          type="text"
+          defaultValue={listing?.color ?? ""}
+          placeholder="Silver"
+          className={inputClasses}
+        />
+      </FormField>
+      <FormField label="Kapasitas mesin (cc)" name="engineCc" error={errorFor("engineCc")}>
+        <input
+          id="engineCc"
+          name="engineCc"
+          type="number"
+          inputMode="numeric"
+          defaultValue={listing?.engineCc ? String(listing.engineCc) : ""}
+          placeholder="1500"
+          className={inputClasses}
+        />
+      </FormField>
+      <FormField label="Pemilik ke" name="ownerCount" error={errorFor("ownerCount")}>
+        <select
+          id="ownerCount"
+          name="ownerCount"
+          defaultValue={listing?.ownerCount ?? 0}
+          className={inputClasses}
+        >
+          <option value="0">—</option>
+          <option value="1">1 (Pertama)</option>
+          <option value="2">2 (Kedua)</option>
+          <option value="3">3+</option>
+        </select>
+      </FormField>
+      <div className="grid grid-cols-2 gap-4">
+        <FormField label="Pajak (bulan)" name="taxMonth" error={errorFor("taxMonth")}>
+          <select
+            id="taxMonth"
+            name="taxMonth"
+            defaultValue={listing?.taxMonth ?? 0}
+            className={inputClasses}
+          >
+            <option value="0">—</option>
+            {["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"].map((m, i) => (
+              <option key={m} value={i + 1}>{m}</option>
+            ))}
+          </select>
+        </FormField>
+        <FormField label="Pajak (tahun)" name="taxYear" error={errorFor("taxYear")}>
+          <input
+            id="taxYear"
+            name="taxYear"
+            type="number"
+            inputMode="numeric"
+            defaultValue={listing?.taxYear ? String(listing.taxYear) : ""}
+            placeholder="2027"
+            className={inputClasses}
+          />
+        </FormField>
+      </div>
       <ImageUploader
         existingImages={listing?.images ?? []}
       />

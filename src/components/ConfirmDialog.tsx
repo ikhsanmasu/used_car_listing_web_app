@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { type ReactNode, useState } from "react";
 import { Button } from "./Button";
 
 export function ConfirmDialog({
@@ -10,7 +10,7 @@ export function ConfirmDialog({
   confirmLabel,
   action,
 }: {
-  triggerLabel: string;
+  triggerLabel: ReactNode;
   title: string;
   body: string;
   confirmLabel: string;
@@ -20,9 +20,14 @@ export function ConfirmDialog({
 
   return (
     <>
-      <Button type="button" variant="danger" onClick={() => setOpen(true)}>
+      <button
+        type="button"
+        title={title}
+        onClick={() => setOpen(true)}
+        className="inline-flex items-center justify-center rounded-md p-1.5 text-sold-ink hover:bg-sold-bg focus:outline-none focus:ring-2 focus:ring-ink"
+      >
         {triggerLabel}
-      </Button>
+      </button>
       {open ? (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-ink/50 p-4">
           <div

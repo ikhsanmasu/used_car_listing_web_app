@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getPublicListing } from "@/lib/listings";
-import { formatKm } from "@/lib/format";
+import { formatKm, formatCc, formatTax } from "@/lib/format";
 import { PriceTag } from "@/components/PriceTag";
 import { SpecTable } from "@/components/SpecTable";
 import { StatusBadge } from "@/components/StatusBadge";
@@ -19,6 +19,25 @@ export default async function ListingDetailPage({
   if (!listing) notFound();
 
   const alt = `${listing.make} ${listing.model} ${listing.year}`;
+  const specRows: { label: string; value: string }[] = [
+    { label: "Merek", value: listing.make },
+    { label: "Model", value: listing.model },
+    { label: "Tahun", value: String(listing.year) },
+    { label: "Kilometer", value: formatKm(listing.mileageKm) },
+    { label: "Transmisi", value: listing.transmission },
+    { label: "Bahan bakar", value: listing.fuelType },
+    { label: "Lokasi", value: listing.location },
+  ];
+  if (listing.plate) specRows.push({ label: "Plat nomor", value: listing.plate });
+  if (listing.color) specRows.push({ label: "Warna", value: listing.color });
+  if (listing.engineCc > 0) specRows.push({ label: "Kapasitas mesin", value: formatCc(listing.engineCc) });
+  const bonusRows: { label: string; value: string }[] = [];
+  if (listing.ownerCount > 0) {
+    bonusRows.push({ label: "Pemilik ke", value: listing.ownerCount === 3 ? "3+" : String(listing.ownerCount) });
+  }
+  if (listing.taxYear > 0) {
+    bonusRows.push({ label: "Pajak berlaku", value: formatTax(listing.taxMonth, listing.taxYear) });
+  }
 
   return (
     <div className="mx-auto max-w-3xl space-y-6">
@@ -44,18 +63,16 @@ export default async function ListingDetailPage({
             <h2 className="mb-2 font-display text-xl font-bold tracking-tight text-ink">
               Spesifikasi
             </h2>
-            <SpecTable
-              rows={[
-                { label: "Merek", value: listing.make },
-                { label: "Model", value: listing.model },
-                { label: "Tahun", value: String(listing.year) },
-                { label: "Kilometer", value: formatKm(listing.mileageKm) },
-                { label: "Transmisi", value: listing.transmission },
-                { label: "Bahan bakar", value: listing.fuelType },
-                { label: "Lokasi", value: listing.location },
-              ]}
-            />
+            <SpecTable rows={specRows} />
           </section>
+          {bonusRows.length > 0 ? (
+            <section>
+              <h2 className="mb-2 font-display text-xl font-bold tracking-tight text-ink">
+                Dokumen & Pajak
+              </h2>
+              <SpecTable rows={bonusRows} />
+            </section>
+          ) : null}
           <section>
             <h2 className="mb-2 font-display text-xl font-bold tracking-tight text-ink">
               Deskripsi

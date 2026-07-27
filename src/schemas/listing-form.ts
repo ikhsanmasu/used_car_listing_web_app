@@ -24,4 +24,10 @@ export const listingFormSchema = z.object({
   transmission: z.enum(["Manual", "Automatic"], { message: "Pilih jenis transmisi" }),
   fuelType: z.enum(["Bensin", "Diesel", "Hybrid", "Listrik"], { message: "Pilih jenis bahan bakar" }),
   location: z.string().trim().min(1, "Lokasi wajib diisi").max(50, "Lokasi maksimal 50 karakter"),
+  plate: z.string().trim().max(15, "Plat maksimal 15 karakter").optional().default(""),
+  color: z.string().trim().max(30, "Warna maksimal 30 karakter").optional().default(""),
+  engineCc: z.coerce.number().int().min(0).max(10_000).optional().default(0),
+  ownerCount: z.coerce.number().int().min(0).max(99).optional().default(0),
+  taxMonth: z.coerce.number().int().min(0).max(12).optional().default(0),
+  taxYear: z.coerce.number().int().min(0).max(2100).optional().default(0),
 });

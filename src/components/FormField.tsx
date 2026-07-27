@@ -5,12 +5,14 @@ export function FormField({
   label,
   name,
   error,
+  required,
   idPrefix = "",
   children,
 }: {
   label: string;
   name: string;
   error?: string;
+  required?: boolean;
   idPrefix?: string;
   children: React.ReactNode;
 }) {
@@ -19,6 +21,7 @@ export function FormField({
     <div>
       <label htmlFor={id} className="mb-2 block text-sm font-semibold text-ink">
         {label}
+        {required ? <span className="ml-0.5 text-xs text-sold-ink">*</span> : null}
       </label>
       {children}
       {error ? <p className="mt-2 text-xs text-sold-ink">{error}</p> : null}

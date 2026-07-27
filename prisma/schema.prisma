@@ -21,6 +21,12 @@ model Listing {
   mileageKm    Int
   priceIdr     Int
   description  String
+  plate        String         @default("")
+  color        String         @default("")
+  engineCc     Int            @default(0)
+  ownerCount   Int            @default(0)
+  taxMonth     Int            @default(0)
+  taxYear      Int            @default(0)
   transmission String         @default("Manual")
   fuelType     String         @default("Bensin")
   location     String         @default("")

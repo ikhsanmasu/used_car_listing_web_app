@@ -1,16 +1,8 @@
-import { Prisma, ListingStatus } from "@prisma/client";
+import { Prisma } from "@prisma/client";
 import { db } from "./db";
 import type { ListingQuery, SortOption } from "@/schemas/listing-query";
 
-const ALLOWED_TRANSITIONS: Record<ListingStatus, readonly ListingStatus[]> = {
-  DRAFT: ["PUBLISHED"],
-  PUBLISHED: ["SOLD", "DRAFT"],
-  SOLD: [],
-};
-
-export function canTransition(from: ListingStatus, to: ListingStatus): boolean {
-  return ALLOWED_TRANSITIONS[from].includes(to);
-}
+export { canTransition } from "./transitions";
 
 const PUBLIC_SORTS = {
   newest: { createdAt: "desc" },

@@ -1,0 +1,144 @@
+"use client";
+
+import { useActionState, useState } from "react";
+import type { FormState } from "@/app/admin/(panel)/actions";
+import { Button } from "@/components/Button";
+import { FormField, inputClasses } from "@/components/FormField";
+import { ImageUploader } from "@/components/ImageUploader";
+
+const initialState: FormState = {};
+
+export function QuickCreateModal({
+  createAction,
+}: {
+  createAction: (_prev: FormState, formData: FormData) => Promise<FormState>;
+}) {
+  const [open, setOpen] = useState(false);
+  const [state, formAction, pending] = useActionState(createAction, initialState);
+  const errorFor = (name: string) => state.fieldErrors?.[name]?.[0];
+
+  return (
+    <>
+      {/* Trigger button */}
+      <button
+        type="button"
+        onClick={() => setOpen(true)}
+        title="Tambah listing"
+        className="ml-auto inline-flex h-5 w-5 items-center justify-center rounded-full bg-white text-xs font-bold text-ink-muted ring-1 ring-hairline hover:bg-ink hover:text-white transition-colors"
+      >
+        +
+      </button>
+
+      {/* Modal */}
+      {open ? (
+        <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto pt-[10vh] bg-ink/50 p-4">
+          <div className="w-full max-w-lg space-y-4 rounded-md bg-white p-6 shadow-[0_8px_24px_rgba(16,19,18,0.10)]">
+            <div className="flex items-center justify-between">
+              <h2 className="font-display text-xl font-bold tracking-tight text-ink">
+                Tambah Listing
+              </h2>
+              <button
+                type="button"
+                onClick={() => setOpen(false)}
+                className="rounded-md p-1 text-ink-muted hover:text-ink focus:outline-none focus:ring-2 focus:ring-ink"
+              >
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M18 6L6 18M6 6l12 12" />
+                </svg>
+              </button>
+            </div>
+
+            <form action={formAction} className="space-y-3">
+              {state.error ? (
+                <p role="alert" className="rounded-md bg-sold-bg p-3 text-sm text-sold-ink">
+                  {state.error}
+                </p>
+              ) : null}
+
+              <div className="grid grid-cols-2 gap-3">
+                <FormField label="Merek" name="make" required error={errorFor("make")}>
+                  <input id="make" name="make" type="text" required placeholder="Toyota" className={inputClasses} />
+                </FormField>
+                <FormField label="Model" name="model" required error={errorFor("model")}>
+                  <input id="model" name="model" type="text" required placeholder="Avanza 1.3 G" className={inputClasses} />
+                </FormField>
+              </div>
+
+              <div className="grid grid-cols-3 gap-3">
+                <FormField label="Tahun" name="year" required error={errorFor("year")}>
+                  <input id="year" name="year" type="number" inputMode="numeric" required placeholder="2019" className={inputClasses} />
+                </FormField>
+                <FormField label="KM" name="mileageKm" required error={errorFor("mileageKm")}>
+                  <input id="mileageKm" name="mileageKm" type="number" inputMode="numeric" required placeholder="45000" className={inputClasses} />
+                </FormField>
+                <FormField label="Harga (Rp)" name="priceIdr" required error={errorFor("priceIdr")}>
+                  <input id="priceIdr" name="priceIdr" type="number" inputMode="numeric" required placeholder="155000000" className={inputClasses} />
+                </FormField>
+              </div>
+
+              <div className="grid grid-cols-2 gap-3">
+                <FormField label="Plat nomor" name="plate" error={errorFor("plate")}>
+                  <input id="plate" name="plate" type="text" placeholder="B 1234 XYZ" className={inputClasses} />
+                </FormField>
+                <FormField label="Warna" name="color" error={errorFor("color")}>
+                  <input id="color" name="color" type="text" placeholder="Silver" className={inputClasses} />
+                </FormField>
+              </div>
+
+              <div className="grid grid-cols-3 gap-3">
+                <FormField label="Transmisi" name="transmission" required error={errorFor("transmission")}>
+                  <select id="transmission" name="transmission" required defaultValue="Manual" className={inputClasses}>
+                    <option value="Manual">Manual</option>
+                    <option value="Automatic">Automatic</option>
+                  </select>
+                </FormField>
+                <FormField label="Bahan bakar" name="fuelType" required error={errorFor("fuelType")}>
+                  <select id="fuelType" name="fuelType" required defaultValue="Bensin" className={inputClasses}>
+                    <option value="Bensin">Bensin</option>
+                    <option value="Diesel">Diesel</option>
+                    <option value="Hybrid">Hybrid</option>
+                    <option value="Listrik">Listrik</option>
+                  </select>
+                </FormField>
+                <FormField label="Lokasi" name="location" required error={errorFor("location")}>
+                  <input id="location" name="location" type="text" required placeholder="Jakarta" className={inputClasses} />
+                </FormField>
+              </div>
+
+              <div className="grid grid-cols-3 gap-3">
+                <FormField label="Mesin (cc)" name="engineCc" error={errorFor("engineCc")}>
+                  <input id="engineCc" name="engineCc" type="number" inputMode="numeric" placeholder="1500" className={inputClasses} />
+                </FormField>
+                <FormField label="Pemilik ke" name="ownerCount" error={errorFor("ownerCount")}>
+                  <select id="ownerCount" name="ownerCount" defaultValue="0" className={inputClasses}>
+                    <option value="0">—</option>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3+</option>
+                  </select>
+                </FormField>
+                <FormField label="Pajak (tahun)" name="taxYear" error={errorFor("taxYear")}>
+                  <input id="taxYear" name="taxYear" type="number" inputMode="numeric" placeholder="2027" className={inputClasses} />
+                </FormField>
+              </div>
+
+              <ImageUploader />
+              <FormField label="Deskripsi" name="description" required error={errorFor("description")}>
+                <textarea id="description" name="description" required rows={3} placeholder="Kondisi, riwayat servis…" className={inputClasses} />
+              </FormField>
+
+              <div className="flex gap-3 pt-1">
+                <Button type="submit" disabled={pending}>
+                  {pending ? "Menyimpan…" : "Simpan"}
+                </Button>
+                <Button type="button" variant="secondary" onClick={() => setOpen(false)}>
+                  Batal
+                </Button>
+              </div>
+            </form>
+          </div>
+        </div>
+      ) : null}
+    </>
+  );
+}
