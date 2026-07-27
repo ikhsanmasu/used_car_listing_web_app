@@ -77,11 +77,15 @@ try {
   await expect("/listings/id-ngarang", { status: 404 });
 
   // --- auth + admin panel ---
-  await expect("/admin", { status: 307, location: "/admin/login" });
+  // Unauthed /admin now shows login modal inline (200) instead of redirecting.
+  await expect("/admin", { includes: ["Masuk Admin"] });
   await expect("/admin", {
-    status: 307,
+    includes: ["Masuk Admin"],
     init: { headers: { cookie: "admin_session=forged.token" } },
   });
+
+  // Smoke still uses the standalone /admin/login page for form extraction
+  // because parsing hidden fields from a modal'd admin page is fragile.
   const loginRes = await fetch(`${BASE}/admin/login`, { redirect: "manual" });
   const loginHtml = await loginRes.text();
   if (loginRes.status !== 200 || !loginHtml.includes("Masuk Admin")) {

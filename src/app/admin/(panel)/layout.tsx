@@ -1,10 +1,32 @@
 import Link from "next/link";
-import { requireAdmin } from "@/lib/auth";
+import { isAdmin } from "@/lib/auth";
 import { logoutAction } from "../actions";
 import { Button } from "@/components/Button";
+import { LoginModal } from "@/components/LoginModal";
 
 export default async function AdminPanelLayout({ children }: { children: React.ReactNode }) {
-  await requireAdmin();
+  const authed = await isAdmin();
+
+  if (!authed) {
+    return (
+      <>
+        <header className="border-b border-hairline bg-white">
+          <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4">
+            <span className="rounded-md px-2 py-1 font-display text-base font-bold tracking-tight text-ink">
+              MobilBekas.id — Admin
+            </span>
+            <Link
+              href="/"
+              className="rounded-md px-2 py-1 text-sm text-ink-muted hover:text-ink focus:outline-none focus:ring-2 focus:ring-ink"
+            >
+              Lihat Situs
+            </Link>
+          </div>
+        </header>
+        <LoginModal open forced />
+      </>
+    );
+  }
 
   return (
     <>
